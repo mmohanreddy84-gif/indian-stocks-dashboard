@@ -1,0 +1,37 @@
+name: Update Indian Stocks EOD Data
+
+on:
+  schedule:
+    # Runs Monday–Friday at 10:45 UTC (16:15 IST, after market close)
+    - cron: "45 10 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch and archive latest NSE UDiFF Bhavcopy
+        run: python scripts/fetch_eod.py
+
+      - name: Commit updated data archive
+        run: |
+          if [ -n "$(git status --porcelain data/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/latest.json data/dates.json data/history/ data/raw/
+            git commit -m "chore: archive daily EOD market data"
+            git push
+          else
+            echo "No new EOD changes to commit."
+          fi

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Markets — Live Public Dashboard</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .sort-btn:hover { opacity: 0.8; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-slate-200 dark:border-slate-800">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300" id="statusBadge">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span id="statusText">Closed — Christmas Holiday (25 Dec 2026)</span>
+          </span>
+          <span class="text-xs text-slate-500 dark:text-slate-400" id="dataModeLabel">Verified Close: 24 Dec 2026</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Indian Markets Dashboard</h1>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mt-0.5">NSE &amp; BSE daily indices, breadth, sectors, and top movers — built for zero-effort public hosting.</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="datePicker" class="sr-only">Select archived date</label>
+        <select id="datePicker" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" title="Browse archived trading days">
+          <option value="latest">Latest (2026-12-24)</option>
+        </select>
+        <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle dark mode">
+          <span id="themeIcon">🌙</span>
+          <span id="themeLabel">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex items-center gap-2 mt-5 mb-6 overflow-x-auto pb-1" aria-label="Dashboard sections">
+      <button type="button" data-tab="overview" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900">Overview</button>
+      <button type="button" data-tab="movers" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Top Movers</button>
+      <button type="button" data-tab="deploy" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Go Live (Free URL)</button>
+    </nav>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="tab-overview" class="tab-panel fade-in space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="indicesGrid"></div>
+
+      <!-- Broader Indices Strip -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="broaderGrid"></div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base font-semibold">Recent Closing Trend</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Verified daily closes (21–24 Dec 2026)</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-950">
+              <button type="button" data-index="nifty" class="chart-idx-btn px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white">NIFTY 50</button>
+              <button type="button" data-index="sensex" class="chart-idx-btn px-3 py-1 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">SENSEX</button>
+            </div>
+          </div>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="trendChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="mb-4">
+            <h2 class="text-base font-semibold">Sector Performance</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Daily % change on 24 Dec 2026</p>
+          </div>
+          <div class="relative h-64 sm:h-72">
+            <canvas id="sectorChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Market Breadth Summary -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-base font-semibold mb-4">Index Breadth (Advances vs. Declines)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="breadthGrid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TOP MOVERS -->
+    <section id="tab-movers" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-mover="all" class="mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900">All (20)</button>
+            <button type="button" data-mover="gainers" class="mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800">Gainers (10)</button>
+            <button type="button" data-mover="losers" class="mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800">Losers (10)</button>
+          </div>
+          <div class="relative w-full sm:w-64">
+            <input id="searchInput" type="search" placeholder="Search company or symbol..." class="w-full px-3 py-1.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400" />
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-3" id="snapshotDisclosure"></p>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-3 font-medium">Company</th>
+                <th class="py-2.5 px-2 font-medium">Symbol</th>
+                <th class="py-2.5 px-2 font-medium">Type</th>
+                <th class="py-2.5 px-2 font-medium text-right">
+                  <button type="button" data-sort="price" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white">Price (₹) <span class="sort-indicator" data-col="price"></span></button>
+                </th>
+                <th class="py-2.5 px-2 font-medium text-right">
+                  <button type="button" data-sort="pctChange" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white">% Chg <span class="sort-indicator" data-col="pctChange">▼</span></button>
+                </th>
+                <th class="py-2.5 pl-2 font-medium text-right">
+                  <button type="button" data-sort="volumeNum" class="sort-btn inline-flex items-center gap-1 hover:text-slate-900 dark:hover:text-white">Volume <span class="sort-indicator" data-col="volumeNum"></span></button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="moversBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
+        </div>
+        <div id="emptyMovers" class="hidden py-10 text-center text-sm text-slate-500 dark:text-slate-400">No stocks match your search.</div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-slate-400 px-1">
+        <span>Official sources:</span>
+        <a id="linkNse" href="https://www.nseindia.com/all-reports" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">NSE CM-UDiFF Bhavcopy</a>
+        <span>·</span>
+        <a id="linkBse" href="https://www.bseindia.com/markets/marketinfo/bhavcopy" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">BSE Equity UDiFF Bhavcopy</a>
+        <span>·</span>
+        <a id="linkGainers" href="https://www.etmoney.com/stocks/market-data/top-gainers/2" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">ET Money Gainers</a>
+        <span>·</span>
+        <a id="linkLosers" href="https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">Trendlyne Losers</a>
+      </div>
+    </section>
+
+    <!-- TAB 3: GO LIVE GUIDE -->
+    <section id="tab-deploy" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h2 class="text-lg font-semibold">Publish as a Free Auto-Updating Public Website</h2>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300" id="checklistProgress">0 / 3 done</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
+          Because NSE and BSE block direct browser requests, the companion <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">indian-stocks-live-site.zip</code> includes a GitHub Action that runs automatically every weekday at <strong>4:15 PM IST</strong>, updates <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">data/latest.json</code>, and refreshes your public link for free — no manual exports needed.
+        </p>
+
+        <div class="space-y-3" id="deployChecklist">
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
+            <input type="checkbox" data-step="step1" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
+            <div>
+              <p class="text-sm font-semibold">1. Create a public GitHub repo &amp; upload the unzipped folder</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Include <code class="font-mono">index.html</code>, <code class="font-mono">data/latest.json</code>, <code class="font-mono">scripts/fetch_eod.py</code>, and <code class="font-mono">.github/workflows/update-eod.yml</code>.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
+            <input type="checkbox" data-step="step2" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
+            <div>
+              <p class="text-sm font-semibold">2. Turn on GitHub Pages</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code class="font-mono">main</code> / <code class="font-mono">/ (root)</code>, and click <strong>Save</strong>.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
+            <input type="checkbox" data-step="step3" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
+            <div>
+              <p class="text-sm font-semibold">3. Enable automated daily writes</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Open <strong>Settings → Actions → General → Workflow permissions</strong>, pick <strong>Read and write permissions</strong>, and click <strong>Save</strong>. Your live link will be <code class="font-mono">https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="mt-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="text-xs text-slate-600 dark:text-slate-300">Shareable URL format: <code class="font-mono font-medium">https://YOUR-USERNAME.github.io/indian-stocks-dashboard/</code></p>
+          <button type="button" id="copyUrlBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">Copy URL template</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-10 pt-5 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <span id="footerTimestamp">Data grounded as of 24 Dec 2026 EOD · Informational summary only, not investment advice.</span>
+      <span id="toastMsg" class="text-emerald-600 dark:text-emerald-400 font-medium opacity-0 transition-opacity"></span>
+    </footer>
+  </div>
+
+  <script>
+    // Verified 24 December 2026 dataset embedded as instant fallback & preview data
+    const EMBEDDED_DATA = {
+      asOfDate: "2026-12-24",
+      lastUpdated: "24 Dec 2026, EOD (Post-Close Indices)",
+      gainersSnapshotNote: "ET Money NSE snapshot, 24 Dec 2026, 01:43 PM IST",
+      losersSnapshotNote: "Trendlyne Nifty 500 snapshot, 24 Dec 2026, 02:20 PM IST",
+      marketStatus: "Closed — Christmas Holiday (25 Dec 2026)",
+      indices: [
+        {
+          id: "NIFTY_50",
+          name: "NIFTY 50",
+          exchange: "NSE",
+          close: 25280.40,
+          change: -245.60,
+          pctChange: -0.96,
+          prevClose: 25526.00,
+          dayLow: 25253.00,
+          dayHigh: 25496.25,
+          advances: 8,
+          declines: 42
+        },
+        {
+          id: "SENSEX",
+          name: "BSE SENSEX",
+          exchange: "BSE",
+          close: 82179.20,
+          change: -786.13,
+          pctChange: -0.95,
+          prevClose: 82965.33,
+          dayLow: 82102.55,
+          dayHigh: 82998.66,
+          advances: 6,
+          declines: 24
+        }
+      ],
+      broaderIndices: [
+        { name: "Nifty MidCap 100", pctChange: -0.94 },
+        { name: "Nifty SmallCap 100", pctChange: -0.45 }
+      ],
+      sectors: [
+        { name: "Nifty IT", pctChange: -2.5 },
+        { name: "Nifty FMCG", pctChange: -2.1 },
+        { name: "Nifty Realty", pctChange: -1.9 },
+        { name: "Nifty Auto", pctChange: -1.5 }
+      ],
+      history: [
+        { date: "21 Dec", nifty: 25562.55, niftyPct: -0.65, sensex: 83277.82, sensexPct: -0.45 },
+        { date: "22 Dec", nifty: 25465.20, niftyPct: -0.38, sensex: 82831.56, sensexPct: -0.54 },
+        { date: "23 Dec", nifty: 25526.00, niftyPct: 0.24, sensex: 82965.33, sensexPct: 0.16 },
+        { date: "24 Dec", nifty: 25280.40, niftyPct: -0.96, sensex: 82179.20, sensexPct: -0.95 }
+      ],
+      gainers: [
+        { symbol: "—", name: "Jubilant Ingrevia Ltd.", exchange: "NSE", price: 659.65, pctChange: 14.41, volumeText: "2,97,98,052", volumeNum: 29798052 },
+        { symbol: "—", name: "Gujarat Mineral Development Corporation Ltd.", exchange: "NSE", price: 470.20, pctChange: 9.40, volumeText: "3,61,96,580", volumeNum: 36196580 },
+        { symbol: "—", name: "YES Bank Ltd.", exchange: "NSE", price: 19.99, pctChange: 8.23, volumeText: "37,85,51,501", volumeNum: 378551501 },
+        { symbol: "—", name: "Home First Finance Company India Ltd.", exchange: "NSE", price: 962.40, pctChange: 6.29, volumeText: "16,12,321", volumeNum: 1612321 },
+        { symbol: "—", name: "MMTC Ltd.", exchange: "NSE", price: 50.85, pctChange: 5.26, volumeText: "9,92,99,164", volumeNum: 99299164 },
+        { symbol: "—", name: "Inox Wind Ltd.", exchange: "NSE", price: 53.15, pctChange: 4.50, volumeText: "4,19,99,523", volumeNum: 41999523 },
+        { symbol: "—", name: "LIC Housing Finance Ltd.", exchange: "NSE", price: 564.00, pctChange: 4.35, volumeText: "35,00,015", volumeNum: 3500015 },
+        { symbol: "—", name: "Aptus Value Housing Finance India Ltd.", exchange: "NSE", price: 166.52, pctChange: 4.28, volumeText: "50,27,993", volumeNum: 5027993 },
+        { symbol: "—", name: "Engineers India Ltd.", exchange: "NSE", price: 337.45, pctChange: 3.93, volumeText: "1,37,75,936", volumeNum: 13775936 },
+        { symbol: "—", name: "Central Mine Planning & Design Institute Ltd.", exchange: "NSE", price: 223.45, pctChange: 3.77, volumeText: "44,33,628", volumeNum: 4433628 }
+      ],
+      losers: [
+        { symbol: "—", name: "Bosch Ltd.", exchange: "NSE", price: 2930.00, pctChange: -10.4, volumeText: "5.0M", volumeNum: 5000000 },
+        { symbol: "SJVN", name: "SJVN Ltd.", exchange: "NSE", price: 62.60, pctChange: -7.4, volumeText: "24.4M", volumeNum: 24400000 },
+        { symbol: "—", name: "Olectra Greentech Ltd.", exchange: "NSE", price: 974.80, pctChange: -5.3, volumeText: "1.6M", volumeNum: 1600000 },
+        { symbol: "—", name: "Sagility Ltd.", exchange: "NSE", price: 40.50, pctChange: -5.2, volumeText: "54.5M", volumeNum: 54500000 },
+        { symbol: "—", name: "Black Box Ltd.", exchange: "NSE", price: 1032.50, pctChange: -4.7, volumeText: "627.6K", volumeNum: 627600 },
+        { symbol: "—", name: "Coforge Ltd.", exchange: "NSE", price: 2186.60, pctChange: -4.4, volumeText: "1.5M", volumeNum: 1500000 },
+        { symbol: "—", name: "Lodha Developers Ltd.", exchange: "NSE", price: 1193.60, pctChange: -4.4, volumeText: "655.9K", volumeNum: 655900 },
+        { symbol: "—", name: "DOMS Industries Ltd.", exchange: "NSE", price: 2238.30, pctChange: -4.0, volumeText: "49,031", volumeNum: 49031 },
+        { symbol: "—", name: "Ola Electric Mobility", exchange: "NSE", price: 28.60, pctChange: -3.9, volumeText: "69.7M", volumeNum: 69700000 },
+        { symbol: "CGCL", name: "Capri Global Capital", exchange: "NSE", price: 217.20, pctChange: -3.8, volumeText: "38.5M", volumeNum: 38500000 }
+      ],
+      sources: {
+        nseBhavcopy: "https://www.nseindia.com/all-reports",
+        bseBhavcopy: "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+        gainersSource: "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+        losersSource: "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+      }
+    };
+
+    const state = {
+      data: EMBEDDED_DATA,
+      activeTab: 'overview',
+      trendIndex: 'nifty',
+      moverFilter: 'all',
+      search: '',
+      sortCol: 'pctChange',
+      sortDir: 'desc',
+      darkMode: false
+    };
+
+    let trendChartInstance = null;
+    let sectorChartInstance = null;
+
+    function fmtNum(n, decimals = 2) {
+      return Number(n).toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastMsg');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      setTimeout(() => el.classList.add('opacity-0'), 2200);
+    }
+
+    function renderHeader() {
+      document.getElementById('statusText').textContent = state.data.marketStatus;
+      document.getElementById('dataModeLabel').textContent = state.data.lastUpdated;
+      document.getElementById('snapshotDisclosure').textContent =
+        `Gainers: ${state.data.gainersSnapshotNote} · Losers: ${state.data.losersSnapshotNote}. Unverified symbols are marked "—".`;
+      document.getElementById('footerTimestamp').textContent =
+        `Data grounded as of ${state.data.asOfDate} · Informational summary only, not investment advice.`;
+      if (state.data.sources) {
+        document.getElementById('linkNse').href = state.data.sources.nseBhavcopy;
+        document.getElementById('linkBse').href = state.data.sources.bseBhavcopy;
+        document.getElementById('linkGainers').href = state.data.sources.gainersSource;
+        document.getElementById('linkLosers').href = state.data.sources.losersSource;
+      }
+    }
+
+    function renderIndices() {
+      const grid = document.getElementById('indicesGrid');
+      grid.innerHTML = state.data.indices.map(idx => {
+        const up = idx.change >= 0;
+        const color = up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        const pillBg = up ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300';
+        const range = Math.max(0.01, idx.dayHigh - idx.dayLow);
+        const pos = Math.min(100, Math.max(0, ((idx.close - idx.dayLow) / range) * 100));
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <p class="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">${idx.exchange}</p>
+                <h2 class="text-lg font-bold">${idx.name}</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold tabular-nums ${pillBg}">${up ? '+' : ''}${fmtNum(idx.pctChange)}%</span>
+            </div>
+            <div class="flex items-baseline gap-3 mt-1">
+              <span class="text-3xl font-bold tabular-nums">${fmtNum(idx.close)}</span>
+              <span class="text-sm font-medium tabular-nums ${color}">${up ? '+' : ''}${fmtNum(idx.change)} pts</span>
+            </div>
+            <div class="mt-4">
+              <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1 tabular-nums">
+                <span>Low: ${fmtNum(idx.dayLow)}</span>
+                <span>Prev: ${fmtNum(idx.prevClose)}</span>
+                <span>High: ${fmtNum(idx.dayHigh)}</span>
+              </div>
+              <div class="relative h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="absolute top-0 bottom-0 left-0 bg-gradient-to-r from-rose-400 via-amber-400 to-emerald-400 opacity-30 w-full"></div>
+                <div class="absolute top-0 bottom-0 w-2 rounded-full ${up ? 'bg-emerald-600' : 'bg-rose-600'}" style="left: calc(${pos}% - 4px)"></div>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+
+      const broaderGrid = document.getElementById('broaderGrid');
+      broaderGrid.innerHTML = (state.data.broaderIndices || []).map(b => {
+        const up = b.pctChange >= 0;
+        return `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between shadow-sm">
+            <span class="text-sm font-medium">${b.name}</span>
+            <span class="text-sm font-semibold tabular-nums ${up ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${up ? '+' : ''}${fmtNum(b.pctChange)}%</span>
+          </div>`;
+      }).join('');
+    }
+
+    function renderBreadth() {
+      const grid = document.getElementById('breadthGrid');
+      grid.innerHTML = state.data.indices.map(idx => {
+        const total = Math.max(1, idx.advances + idx.declines);
+        const advPct = (idx.advances / total) * 100;
+        return `
+          <div>
+            <div class="flex justify-between text-sm font-medium mb-1.5">
+              <span>${idx.name}</span>
+              <span class="tabular-nums text-xs"><span class="text-emerald-600 dark:text-emerald-400 font-semibold">${idx.advances} Adv</span> · <span class="text-rose-600 dark:text-rose-400 font-semibold">${idx.declines} Dec</span></span>
+            </div>
+            <div class="h-3 rounded-full overflow-hidden flex bg-rose-500/80 dark:bg-rose-600/70">
+              <div class="bg-emerald-500 h-full transition-all duration-300" style="width: ${advPct}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function getChartColors() {
+      const dark = document.documentElement.classList.contains('dark');
+      return {
+        text: dark ? '#cbd5e1' : '#475569',
+        grid: dark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(148, 163, 184, 0.25)',
+        line: state.trendIndex === 'nifty' ? (dark ? '#60a5fa' : '#2563eb') : (dark ? '#a78bfa' : '#7c3aed'),
+        fill: state.trendIndex === 'nifty' ? (dark ? 'rgba(96, 165, 250, 0.12)' : 'rgba(37, 99, 235, 0.1)') : (dark ? 'rgba(167, 139, 250, 0.12)' : 'rgba(124, 58, 237, 0.1)')
+      };
+    }
+
+    function renderCharts() {
+      const colors = getChartColors();
+      const history = state.data.history || [];
+      const labels = history.map(h => h.date);
+      const values = history.map(h => state.trendIndex === 'nifty' ? h.nifty : h.sensex);
+
+      const trendCtx = document.getElementById('trendChart').getContext('2d');
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(trendCtx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: state.trendIndex === 'nifty' ? 'NIFTY 50' : 'BSE SENSEX',
+            data: values,
+            borderColor: colors.line,
+            backgroundColor: colors.fill,
+            borderWidth: 2.5,
+            fill: true,
+            tension: 0.25,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: ${fmtNum(ctx.parsed.y)}`
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: colors.text }, grid: { display: false } },
+            y: { ticks: { color: colors.text, callback: v => Number(v).toLocaleString('en-IN') }, grid: { color: colors.grid } }
+          }
+        }
+      });
+
+      const sectors = state.data.sectors || [];
+      const secCtx = document.getElementById('sectorChart').getContext('2d');
+      if (sectorChartInstance) sectorChartInstance.destroy();
+      sectorChartInstance = new Chart(secCtx, {
+        type: 'bar',
+        data: {
+          labels: sectors.map(s => s.name),
+          datasets: [{
+            data: sectors.map(s => s.pctChange),
+            backgroundColor: sectors.map(s => s.pctChange >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `${ctx.parsed.x >= 0 ? '+' : ''}${ctx.parsed.x}%`
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: colors.text, callback: v => `${v}%` }, grid: { color: colors.grid } },
+            y: { ticks: { color: colors.text }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function getCombinedMovers() {
+      const g = (state.data.gainers || []).map(x => ({ ...x, type: 'Gainer' }));
+      const l = (state.data.losers || []).map(x => ({ ...x, type: 'Loser' }));
+      if (state.moverFilter === 'gainers') return g;
+      if (state.moverFilter === 'losers') return l;
+      return [...g, ...l];
+    }
+
+    function renderMovers() {
+      const q = state.search.trim().toLowerCase();
+      let list = getCombinedMovers().filter(item =>
+        !q || item.name.toLowerCase().includes(q) || item.symbol.toLowerCase().includes(q)
+      );
+
+      list.sort((a, b) => {
+        const av = a[state.sortCol] ?? 0;
+        const bv = b[state.sortCol] ?? 0;
+        return state.sortDir === 'asc' ? av - bv : bv - av;
+      });
+
+      document.querySelectorAll('.sort-indicator').forEach(el => {
+        el.textContent = el.dataset.col === state.sortCol ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
+      });
+
+      const body = document.getElementById('moversBody');
+      const empty = document.getElementById('emptyMovers');
+
+      if (!list.length) {
+        body.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      body.innerHTML = list.map(item => {
+        const isGain = item.pctChange >= 0;
+        return `
+          <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3 pr-3 font-medium">${item.name}</td>
+            <td class="py-3 px-2 font-mono text-xs text-slate-500 dark:text-slate-400">${item.symbol}</td>
+            <td class="py-3 px-2">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium ${isGain ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'}">${item.type}</span>
+            </td>
+            <td class="py-3 px-2 text-right tabular-nums">${fmtNum(item.price)}</td>
+            <td class="py-3 px-2 text-right tabular-nums font-semibold ${isGain ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">${isGain ? '+' : ''}${fmtNum(item.pctChange)}%</td>
+            <td class="py-3 pl-2 text-right tabular-nums text-slate-600 dark:text-slate-300">${item.volumeText}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+          : 'tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800';
+      });
+      if (tab === 'overview') renderCharts();
+    }
+
+    function updateChecklistProgress() {
+      const checks = Array.from(document.querySelectorAll('.deploy-check'));
+      const done = checks.filter(c => c.checked).length;
+      document.getElementById('checklistProgress').textContent = `${done} / ${checks.length} done`;
+    }
+
+    function initChecklist() {
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem('in_stocks_deploy_steps') || '{}'); } catch (_) {}
+      document.querySelectorAll('.deploy-check').forEach(cb => {
+        cb.checked = Boolean(saved[cb.dataset.step]);
+        cb.addEventListener('change', () => {
+          saved[cb.dataset.step] = cb.checked;
+          try { localStorage.setItem('in_stocks_deploy_steps', JSON.stringify(saved)); } catch (_) {}
+          updateChecklistProgress();
+        });
+      });
+      updateChecklistProgress();
+    }
+
+    function applyTheme(dark) {
+      state.darkMode = dark;
+      document.documentElement.classList.toggle('dark', dark);
+      document.getElementById('themeIcon').textContent = dark ? '☀️' : '🌙';
+      document.getElementById('themeLabel').textContent = dark ? 'Light' : 'Dark';
+      try { localStorage.setItem('in_stocks_theme', dark ? 'dark' : 'light'); } catch (_) {}
+      renderCharts();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.chart-idx-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.trendIndex = btn.dataset.index;
+          document.querySelectorAll('.chart-idx-btn').forEach(b => {
+            const active = b.dataset.index === state.trendIndex;
+            b.className = active
+              ? 'chart-idx-btn px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white'
+              : 'chart-idx-btn px-3 py-1 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          });
+          renderCharts();
+        });
+      });
+
+      document.querySelectorAll('.mover-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.moverFilter = btn.dataset.mover;
+          document.querySelectorAll('.mover-filter-btn').forEach(b => {
+            const active = b.dataset.mover === state.moverFilter;
+            if (b.dataset.mover === 'all') {
+              b.className = active
+                ? 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+            } else if (b.dataset.mover === 'gainers') {
+              b.className = active
+                ? 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white'
+                : 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800';
+            } else {
+              b.className = active
+                ? 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white'
+                : 'mover-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 border border-rose-200/70 dark:border-rose-800';
+            }
+          });
+          renderMovers();
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => {
+        state.search = e.target.value;
+        renderMovers();
+      });
+
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const col = btn.dataset.sort;
+          if (state.sortCol === col) {
+            state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+          } else {
+            state.sortCol = col;
+            state.sortDir = 'desc';
+          }
+          renderMovers();
+        });
+      });
+
+      document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!state.darkMode));
+
+      document.getElementById('copyUrlBtn').addEventListener('click', () => {
+        const text = 'https://YOUR-USERNAME.github.io/indian-stocks-dashboard/';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast('URL template copied!')).catch(() => fallbackCopy(text));
+        } else {
+          fallbackCopy(text);
+        }
+      });
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('URL template copied!'); } catch (_) { showToast('Copy failed.'); }
+      document.body.removeChild(ta);
+    }
+
+    function renderAll() {
+      renderHeader();
+      renderIndices();
+      renderBreadth();
+      renderCharts();
+      renderMovers();
+    }
+
+    function populateDatePicker(dates) {
+      const picker = document.getElementById('datePicker');
+      if (!picker) return;
+      const latestLabel = state.data.asOfDate ? `Latest (${state.data.asOfDate})` : 'Latest';
+      const opts = [`<option value="latest">${latestLabel}</option>`];
+      (dates || []).forEach(d => {
+        if (d !== state.data.asOfDate) {
+          opts.push(`<option value="${d}">${d}</option>`);
+        }
+      });
+      picker.innerHTML = opts.join('');
+    }
+
+    async function loadSnapshotFor(choice) {
+      const target = choice === 'latest' ? './data/latest.json' : `./data/history/${choice}.json`;
+      try {
+        const resp = await fetch(target, { cache: 'no-store' });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && Array.isArray(json.indices) && json.indices.length) {
+            state.data = json;
+            renderAll();
+            showToast(choice === 'latest' ? 'Loaded latest snapshot' : `Loaded ${choice}`);
+            return;
+          }
+        }
+        showToast('Archived snapshot not found');
+      } catch (_) {
+        showToast('Archive loads when hosted on GitHub Pages');
+      }
+    }
+
+    async function loadLiveJsonIfHosted() {
+      try {
+        const resp = await fetch('./data/latest.json', { cache: 'no-store' });
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json && Array.isArray(json.indices) && json.indices.length) {
+            state.data = json;
+            renderAll();
+          }
+        }
+      } catch (_) {
+        // Running standalone/preview — silently keep verified embedded data
+      }
+
+      try {
+        const dResp = await fetch('./data/dates.json', { cache: 'no-store' });
+        if (dResp.ok) {
+          const dates = await dResp.json();
+          if (Array.isArray(dates) && dates.length) {
+            populateDatePicker(dates);
+          }
+        }
+      } catch (_) {}
+
+      const picker = document.getElementById('datePicker');
+      if (picker) {
+        picker.addEventListener('change', e => loadSnapshotFor(e.target.value));
+      }
+    }
+
+    (function init() {
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('in_stocks_theme') || 'light'; } catch (_) {}
+      if (savedTheme === 'dark') {
+        state.darkMode = true;
+        document.documentElement.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+        document.getElementById('themeLabel').textContent = 'Light';
+      }
+      renderHeader();
+      renderIndices();
+      renderBreadth();
+      renderCharts();
+      renderMovers();
+      initChecklist();
+      bindEvents();
+      loadLiveJsonIfHosted();
+    })();
+  </script>
+</body>
+</html>

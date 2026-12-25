@@ -1,0 +1,81 @@
+{
+  "asOfDate": "2026-12-24",
+  "lastUpdated": "24 Dec 2026, EOD (Post-Close Indices)",
+  "gainersSnapshotNote": "ET Money NSE snapshot, 24 Dec 2026, 01:43 PM IST",
+  "losersSnapshotNote": "Trendlyne Nifty 500 snapshot, 24 Dec 2026, 02:20 PM IST",
+  "marketStatus": "Closed — Christmas Holiday (25 Dec 2026)",
+  "indices": [
+    {
+      "id": "NIFTY_50",
+      "name": "NIFTY 50",
+      "exchange": "NSE",
+      "close": 25280.40,
+      "change": -245.60,
+      "pctChange": -0.96,
+      "prevClose": 25526.00,
+      "dayLow": 25253.00,
+      "dayHigh": 25496.25,
+      "advances": 8,
+      "declines": 42
+    },
+    {
+      "id": "SENSEX",
+      "name": "BSE SENSEX",
+      "exchange": "BSE",
+      "close": 82179.20,
+      "change": -786.13,
+      "pctChange": -0.95,
+      "prevClose": 82965.33,
+      "dayLow": 82102.55,
+      "dayHigh": 82998.66,
+      "advances": 6,
+      "declines": 24
+    }
+  ],
+  "broaderIndices": [
+    { "name": "Nifty MidCap 100", "pctChange": -0.94 },
+    { "name": "Nifty SmallCap 100", "pctChange": -0.45 }
+  ],
+  "sectors": [
+    { "name": "Nifty IT", "pctChange": -2.5 },
+    { "name": "Nifty FMCG", "pctChange": -2.1 },
+    { "name": "Nifty Realty", "pctChange": -1.9 },
+    { "name": "Nifty Auto", "pctChange": -1.5 }
+  ],
+  "history": [
+    { "date": "21 Dec", "nifty": 25562.55, "niftyPct": -0.65, "sensex": 83277.82, "sensexPct": -0.45 },
+    { "date": "22 Dec", "nifty": 25465.20, "niftyPct": -0.38, "sensex": 82831.56, "sensexPct": -0.54 },
+    { "date": "23 Dec", "nifty": 25526.00, "niftyPct": 0.24, "sensex": 82965.33, "sensexPct": 0.16 },
+    { "date": "24 Dec", "nifty": 25280.40, "niftyPct": -0.96, "sensex": 82179.20, "sensexPct": -0.95 }
+  ],
+  "gainers": [
+    { "symbol": "—", "name": "Jubilant Ingrevia Ltd.", "exchange": "NSE", "price": 659.65, "pctChange": 14.41, "volumeText": "2,97,98,052", "volumeNum": 29798052 },
+    { "symbol": "—", "name": "Gujarat Mineral Development Corporation Ltd.", "exchange": "NSE", "price": 470.20, "pctChange": 9.40, "volumeText": "3,61,96,580", "volumeNum": 36196580 },
+    { "symbol": "—", "name": "YES Bank Ltd.", "exchange": "NSE", "price": 19.99, "pctChange": 8.23, "volumeText": "37,85,51,501", "volumeNum": 378551501 },
+    { "symbol": "—", "name": "Home First Finance Company India Ltd.", "exchange": "NSE", "price": 962.40, "pctChange": 6.29, "volumeText": "16,12,321", "volumeNum": 1612321 },
+    { "symbol": "—", "name": "MMTC Ltd.", "exchange": "NSE", "price": 50.85, "pctChange": 5.26, "volumeText": "9,92,99,164", "volumeNum": 99299164 },
+    { "symbol": "—", "name": "Inox Wind Ltd.", "exchange": "NSE", "price": 53.15, "pctChange": 4.50, "volumeText": "4,19,99,523", "volumeNum": 41999523 },
+    { "symbol": "—", "name": "LIC Housing Finance Ltd.", "exchange": "NSE", "price": 564.00, "pctChange": 4.35, "volumeText": "35,00,015", "volumeNum": 3500015 },
+    { "symbol": "—", "name": "Aptus Value Housing Finance India Ltd.", "exchange": "NSE", "price": 166.52, "pctChange": 4.28, "volumeText": "50,27,993", "volumeNum": 5027993 },
+    { "symbol": "—", "name": "Engineers India Ltd.", "exchange": "NSE", "price": 337.45, "pctChange": 3.93, "volumeText": "1,37,75,936", "volumeNum": 13775936 },
+    { "symbol": "—", "name": "Central Mine Planning & Design Institute Ltd.", "exchange": "NSE", "price": 223.45, "pctChange": 3.77, "volumeText": "44,33,628", "volumeNum": 4433628 }
+  ],
+  "losers": [
+    { "symbol": "—", "name": "Bosch Ltd.", "exchange": "NSE", "price": 2930.00, "pctChange": -10.4, "volumeText": "5.0M", "volumeNum": 5000000 },
+    { "symbol": "SJVN", "name": "SJVN Ltd.", "exchange": "NSE", "price": 62.60, "pctChange": -7.4, "volumeText": "24.4M", "volumeNum": 24400000 },
+    { "symbol": "—", "name": "Olectra Greentech Ltd.", "exchange": "NSE", "price": 974.80, "pctChange": -5.3, "volumeText": "1.6M", "volumeNum": 1600000 },
+    { "symbol": "—", "name": "Sagility Ltd.", "exchange": "NSE", "price": 40.50, "pctChange": -5.2, "volumeText": "54.5M", "volumeNum": 54500000 },
+    { "symbol": "—", "name": "Black Box Ltd.", "exchange": "NSE", "price": 1032.50, "pctChange": -4.7, "volumeText": "627.6K", "volumeNum": 627600 },
+    { "symbol": "—", "name": "Coforge Ltd.", "exchange": "NSE", "price": 2186.60, "pctChange": -4.4, "volumeText": "1.5M", "volumeNum": 1500000 },
+    { "symbol": "—", "name": "Lodha Developers Ltd.", "exchange": "NSE", "price": 1193.60, "pctChange": -4.4, "volumeText": "655.9K", "volumeNum": 655900 },
+    { "symbol": "—", "name": "DOMS Industries Ltd.", "exchange": "NSE", "price": 2238.30, "pctChange": -4.0, "volumeText": "49,031", "volumeNum": 49031 },
+    { "symbol": "—", "name": "Ola Electric Mobility", "exchange": "NSE", "price": 28.60, "pctChange": -3.9, "volumeText": "69.7M", "volumeNum": 69700000 },
+    { "symbol": "CGCL", "name": "Capri Global Capital", "exchange": "NSE", "price": 217.20, "pctChange": -3.8, "volumeText": "38.5M", "volumeNum": 38500000 }
+  ],
+  "sources": {
+    "nseBhavcopy": "https://www.nseindia.com/all-reports",
+    "bseBhavcopy": "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+    "gainersSource": "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+    "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+  }
+}
