@@ -1,0 +1,287 @@
+{
+  "asOfDate": "2026-12-28",
+  "lastUpdated": "2026-12-28 (Official NSE CM-UDiFF Bhavcopy)",
+  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-28, min vol 50,000)",
+  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-28, min vol 50,000)",
+  "marketStatus": "EOD Updated (2026-12-28)",
+  "indices": [
+    {
+      "id": "NIFTY_50",
+      "name": "NIFTY 50",
+      "exchange": "NSE",
+      "close": 25280.4,
+      "change": -245.6,
+      "pctChange": -0.96,
+      "prevClose": 25526.0,
+      "dayLow": 25253.0,
+      "dayHigh": 25496.25,
+      "advances": 8,
+      "declines": 42
+    },
+    {
+      "id": "SENSEX",
+      "name": "BSE SENSEX",
+      "exchange": "BSE",
+      "close": 82179.2,
+      "change": -786.13,
+      "pctChange": -0.95,
+      "prevClose": 82965.33,
+      "dayLow": 82102.55,
+      "dayHigh": 82998.66,
+      "advances": 6,
+      "declines": 24
+    }
+  ],
+  "broaderIndices": [
+    {
+      "name": "Nifty MidCap 100",
+      "pctChange": -0.94
+    },
+    {
+      "name": "Nifty SmallCap 100",
+      "pctChange": -0.45
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Nifty IT",
+      "pctChange": -2.5
+    },
+    {
+      "name": "Nifty FMCG",
+      "pctChange": -2.1
+    },
+    {
+      "name": "Nifty Realty",
+      "pctChange": -1.9
+    },
+    {
+      "name": "Nifty Auto",
+      "pctChange": -1.5
+    }
+  ],
+  "history": [
+    {
+      "date": "21 Dec",
+      "nifty": 25562.55,
+      "niftyPct": -0.65,
+      "sensex": 83277.82,
+      "sensexPct": -0.45
+    },
+    {
+      "date": "22 Dec",
+      "nifty": 25465.2,
+      "niftyPct": -0.38,
+      "sensex": 82831.56,
+      "sensexPct": -0.54
+    },
+    {
+      "date": "23 Dec",
+      "nifty": 25526.0,
+      "niftyPct": 0.24,
+      "sensex": 82965.33,
+      "sensexPct": 0.16
+    },
+    {
+      "date": "24 Dec",
+      "nifty": 25280.4,
+      "niftyPct": -0.96,
+      "sensex": 82179.2,
+      "sensexPct": -0.95
+    }
+  ],
+  "gainers": [
+    {
+      "symbol": "ANJALILAB",
+      "name": "ANJALI LABTECH LIMITED",
+      "exchange": "NSE",
+      "price": 837.35,
+      "pctChange": 55.35,
+      "volumeText": "23,789,887",
+      "volumeNum": 23789887
+    },
+    {
+      "symbol": "TIJARIA",
+      "name": "TIJARIA POLYPIPES LTD",
+      "exchange": "NSE",
+      "price": 5.2,
+      "pctChange": 19.82,
+      "volumeText": "181,814",
+      "volumeNum": 181814
+    },
+    {
+      "symbol": "APOLLOPIPE",
+      "name": "APOLLO PIPES LIMITED",
+      "exchange": "NSE",
+      "price": 451.95,
+      "pctChange": 18.14,
+      "volumeText": "15,173,524",
+      "volumeNum": 15173524
+    },
+    {
+      "symbol": "GATECH",
+      "name": "GACM TECHNOLOGIES LIMITED",
+      "exchange": "NSE",
+      "price": 0.51,
+      "pctChange": 15.91,
+      "volumeText": "50,862,262",
+      "volumeNum": 50862262
+    },
+    {
+      "symbol": "RIR",
+      "name": "RIR POWER ELECTRONICS L",
+      "exchange": "NSE",
+      "price": 139.45,
+      "pctChange": 14.95,
+      "volumeText": "28,600,536",
+      "volumeNum": 28600536
+    },
+    {
+      "symbol": "TENNIND",
+      "name": "TENNECO CLEAN AIR INDIA L",
+      "exchange": "NSE",
+      "price": 523.2,
+      "pctChange": 14.62,
+      "volumeText": "39,487,776",
+      "volumeNum": 39487776
+    },
+    {
+      "symbol": "BMWVENTLTD",
+      "name": "BMW VENTURES LIMITED",
+      "exchange": "NSE",
+      "price": 65.57,
+      "pctChange": 13.62,
+      "volumeText": "829,439",
+      "volumeNum": 829439
+    },
+    {
+      "symbol": "INDTONER",
+      "name": "INDIAN TONERS N DEVELOP L",
+      "exchange": "NSE",
+      "price": 52.97,
+      "pctChange": 13.09,
+      "volumeText": "628,640",
+      "volumeNum": 628640
+    },
+    {
+      "symbol": "HAZOOR",
+      "name": "HAZOOR MULTI PROJECTS LTD",
+      "exchange": "NSE",
+      "price": 14.64,
+      "pctChange": 12.79,
+      "volumeText": "2,490,186",
+      "volumeNum": 2490186
+    },
+    {
+      "symbol": "MKPL",
+      "name": "M K PROTEINS LIMITED",
+      "exchange": "NSE",
+      "price": 3.89,
+      "pctChange": 12.43,
+      "volumeText": "439,846",
+      "volumeNum": 439846
+    }
+  ],
+  "losers": [
+    {
+      "symbol": "CYIENTDLM",
+      "name": "CYIENT DLM LIMITED",
+      "exchange": "NSE",
+      "price": 745.0,
+      "pctChange": -20.0,
+      "volumeText": "311,546",
+      "volumeNum": 311546
+    },
+    {
+      "symbol": "GCSL",
+      "name": "GRETEX CORPORATE SERVICES",
+      "exchange": "NSE",
+      "price": 703.05,
+      "pctChange": -20.0,
+      "volumeText": "706,667",
+      "volumeNum": 706667
+    },
+    {
+      "symbol": "ONEPOINT",
+      "name": "ONE POINT ONE SOL LTD",
+      "exchange": "NSE",
+      "price": 75.92,
+      "pctChange": -20.0,
+      "volumeText": "14,353,588",
+      "volumeNum": 14353588
+    },
+    {
+      "symbol": "GENCON",
+      "name": "GENERIC ENG CONS PROJ LTD",
+      "exchange": "NSE",
+      "price": 15.42,
+      "pctChange": -19.98,
+      "volumeText": "479,594",
+      "volumeNum": 479594
+    },
+    {
+      "symbol": "JAIPURKURT",
+      "name": "NANDANI CREATION LIMITED",
+      "exchange": "NSE",
+      "price": 19.85,
+      "pctChange": -19.14,
+      "volumeText": "266,337",
+      "volumeNum": 266337
+    },
+    {
+      "symbol": "PANORAMA",
+      "name": "PANORAMA STUDIOS INTL. L",
+      "exchange": "NSE",
+      "price": 57.02,
+      "pctChange": -14.54,
+      "volumeText": "847,438",
+      "volumeNum": 847438
+    },
+    {
+      "symbol": "BLSPOLY",
+      "name": "BLS POLYMERS LIMITED",
+      "exchange": "NSE",
+      "price": 268.85,
+      "pctChange": -13.3,
+      "volumeText": "9,622,319",
+      "volumeNum": 9622319
+    },
+    {
+      "symbol": "AONESTEELS",
+      "name": "A-ONE STEELS INDIA LTD",
+      "exchange": "NSE",
+      "price": 454.0,
+      "pctChange": -12.57,
+      "volumeText": "3,178,702",
+      "volumeNum": 3178702
+    },
+    {
+      "symbol": "ALMONDZ",
+      "name": "ALMONDZ GLOBAL SEC LTD",
+      "exchange": "NSE",
+      "price": 12.37,
+      "pctChange": -12.27,
+      "volumeText": "519,454",
+      "volumeNum": 519454
+    },
+    {
+      "symbol": "TIERAMET",
+      "name": "TIERAMET LIMITED",
+      "exchange": "NSE",
+      "price": 173.6,
+      "pctChange": -10.17,
+      "volumeText": "445,333",
+      "volumeNum": 445333
+    }
+  ],
+  "sources": {
+    "nseBhavcopy": "https://www.nseindia.com/all-reports",
+    "bseBhavcopy": "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+    "gainersSource": "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+    "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+  },
+  "nseMarketBreadth": {
+    "advances": 594,
+    "declines": 1005
+  }
+}
