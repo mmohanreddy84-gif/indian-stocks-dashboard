@@ -1,0 +1,287 @@
+{
+  "asOfDate": "2026-12-29",
+  "lastUpdated": "2026-12-29 (Official NSE CM-UDiFF Bhavcopy)",
+  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
+  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
+  "marketStatus": "EOD Updated (2026-12-29)",
+  "indices": [
+    {
+      "id": "NIFTY_50",
+      "name": "NIFTY 50",
+      "exchange": "NSE",
+      "close": 25280.4,
+      "change": -245.6,
+      "pctChange": -0.96,
+      "prevClose": 25526.0,
+      "dayLow": 25253.0,
+      "dayHigh": 25496.25,
+      "advances": 8,
+      "declines": 42
+    },
+    {
+      "id": "SENSEX",
+      "name": "BSE SENSEX",
+      "exchange": "BSE",
+      "close": 82179.2,
+      "change": -786.13,
+      "pctChange": -0.95,
+      "prevClose": 82965.33,
+      "dayLow": 82102.55,
+      "dayHigh": 82998.66,
+      "advances": 6,
+      "declines": 24
+    }
+  ],
+  "broaderIndices": [
+    {
+      "name": "Nifty MidCap 100",
+      "pctChange": -0.94
+    },
+    {
+      "name": "Nifty SmallCap 100",
+      "pctChange": -0.45
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Nifty IT",
+      "pctChange": -2.5
+    },
+    {
+      "name": "Nifty FMCG",
+      "pctChange": -2.1
+    },
+    {
+      "name": "Nifty Realty",
+      "pctChange": -1.9
+    },
+    {
+      "name": "Nifty Auto",
+      "pctChange": -1.5
+    }
+  ],
+  "history": [
+    {
+      "date": "21 Dec",
+      "nifty": 25562.55,
+      "niftyPct": -0.65,
+      "sensex": 83277.82,
+      "sensexPct": -0.45
+    },
+    {
+      "date": "22 Dec",
+      "nifty": 25465.2,
+      "niftyPct": -0.38,
+      "sensex": 82831.56,
+      "sensexPct": -0.54
+    },
+    {
+      "date": "23 Dec",
+      "nifty": 25526.0,
+      "niftyPct": 0.24,
+      "sensex": 82965.33,
+      "sensexPct": 0.16
+    },
+    {
+      "date": "24 Dec",
+      "nifty": 25280.4,
+      "niftyPct": -0.96,
+      "sensex": 82179.2,
+      "sensexPct": -0.95
+    }
+  ],
+  "gainers": [
+    {
+      "symbol": "TIJARIA",
+      "name": "TIJARIA POLYPIPES LTD",
+      "exchange": "NSE",
+      "price": 6.24,
+      "pctChange": 20.0,
+      "volumeText": "745,366",
+      "volumeNum": 745366
+    },
+    {
+      "symbol": "TIERAMET",
+      "name": "TIERAMET LIMITED",
+      "exchange": "NSE",
+      "price": 208.3,
+      "pctChange": 19.99,
+      "volumeText": "658,480",
+      "volumeNum": 658480
+    },
+    {
+      "symbol": "MANIKA",
+      "name": "MANIKA PLASTECH LIMITED",
+      "exchange": "NSE",
+      "price": 48.31,
+      "pctChange": 19.37,
+      "volumeText": "3,621,428",
+      "volumeNum": 3621428
+    },
+    {
+      "symbol": "SCPL",
+      "name": "SHEETAL COOL PRODUCTS LTD",
+      "exchange": "NSE",
+      "price": 929.35,
+      "pctChange": 13.86,
+      "volumeText": "1,209,975",
+      "volumeNum": 1209975
+    },
+    {
+      "symbol": "SKYWAYS",
+      "name": "SKYWAYS AIR SERVICES LTD",
+      "exchange": "NSE",
+      "price": 123.87,
+      "pctChange": 13.06,
+      "volumeText": "66,849,564",
+      "volumeNum": 66849564
+    },
+    {
+      "symbol": "VMSTMT",
+      "name": "VMS TMT LIMITED",
+      "exchange": "NSE",
+      "price": 39.96,
+      "pctChange": 12.6,
+      "volumeText": "391,012",
+      "volumeNum": 391012
+    },
+    {
+      "symbol": "SYNCOMF",
+      "name": "SYNCOM FORMU (I) LTD",
+      "exchange": "NSE",
+      "price": 32.21,
+      "pctChange": 12.54,
+      "volumeText": "216,733,670",
+      "volumeNum": 216733670
+    },
+    {
+      "symbol": "BAJAJHCARE",
+      "name": "BAJAJ HEALTHCARE LIMITED",
+      "exchange": "NSE",
+      "price": 543.45,
+      "pctChange": 12.01,
+      "volumeText": "23,276,790",
+      "volumeNum": 23276790
+    },
+    {
+      "symbol": "BIRLAPREC",
+      "name": "BIRLA PRECISION TECH L",
+      "exchange": "NSE",
+      "price": 58.58,
+      "pctChange": 9.99,
+      "volumeText": "493,734",
+      "volumeNum": 493734
+    },
+    {
+      "symbol": "MOTISONS",
+      "name": "MOTISONS JEWELLERS LTD",
+      "exchange": "NSE",
+      "price": 7.82,
+      "pctChange": 9.99,
+      "volumeText": "43,542,829",
+      "volumeNum": 43542829
+    }
+  ],
+  "losers": [
+    {
+      "symbol": "GCSL",
+      "name": "GRETEX CORPORATE SERVICES",
+      "exchange": "NSE",
+      "price": 562.45,
+      "pctChange": -20.0,
+      "volumeText": "1,017,294",
+      "volumeNum": 1017294
+    },
+    {
+      "symbol": "ONEPOINT",
+      "name": "ONE POINT ONE SOL LTD",
+      "exchange": "NSE",
+      "price": 61.52,
+      "pctChange": -18.97,
+      "volumeText": "34,575,195",
+      "volumeNum": 34575195
+    },
+    {
+      "symbol": "CYIENTDLM",
+      "name": "CYIENT DLM LIMITED",
+      "exchange": "NSE",
+      "price": 620.4,
+      "pctChange": -16.72,
+      "volumeText": "7,725,010",
+      "volumeNum": 7725010
+    },
+    {
+      "symbol": "COMSYN",
+      "name": "COMMERCIAL SYN BAGS LTD",
+      "exchange": "NSE",
+      "price": 114.8,
+      "pctChange": -10.0,
+      "volumeText": "152,771",
+      "volumeNum": 152771
+    },
+    {
+      "symbol": "SHREEJISPG",
+      "name": "SHREEJI SHIPPING GLOBAL L",
+      "exchange": "NSE",
+      "price": 760.05,
+      "pctChange": -10.0,
+      "volumeText": "4,162,479",
+      "volumeNum": 4162479
+    },
+    {
+      "symbol": "AGIIL",
+      "name": "AGI INFRA LIMITED",
+      "exchange": "NSE",
+      "price": 178.75,
+      "pctChange": -9.99,
+      "volumeText": "181,039",
+      "volumeNum": 181039
+    },
+    {
+      "symbol": "AEROPLANE",
+      "name": "AMIR CHAND JAG KUM (E) L",
+      "exchange": "NSE",
+      "price": 212.91,
+      "pctChange": -9.99,
+      "volumeText": "1,679,580",
+      "volumeNum": 1679580
+    },
+    {
+      "symbol": "GENCON",
+      "name": "GENERIC ENG CONS PROJ LTD",
+      "exchange": "NSE",
+      "price": 13.88,
+      "pctChange": -9.99,
+      "volumeText": "1,069,160",
+      "volumeNum": 1069160
+    },
+    {
+      "symbol": "RATNAVEER",
+      "name": "RATNAVEER PRECISION ENG L",
+      "exchange": "NSE",
+      "price": 240.2,
+      "pctChange": -9.99,
+      "volumeText": "329,726",
+      "volumeNum": 329726
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "name": "BAAZAR STYLE RETAIL LTD",
+      "exchange": "NSE",
+      "price": 567.7,
+      "pctChange": -9.95,
+      "volumeText": "3,683,491",
+      "volumeNum": 3683491
+    }
+  ],
+  "sources": {
+    "nseBhavcopy": "https://www.nseindia.com/all-reports",
+    "bseBhavcopy": "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+    "gainersSource": "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+    "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+  },
+  "nseMarketBreadth": {
+    "advances": 572,
+    "declines": 1005
+  }
+}
