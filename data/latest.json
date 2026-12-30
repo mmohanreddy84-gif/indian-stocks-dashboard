@@ -1,20 +1,20 @@
 {
-  "asOfDate": "2026-12-29",
-  "lastUpdated": "2026-12-29 (Official NSE Bhavcopy + Daily Indices)",
-  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
-  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
-  "marketStatus": "EOD Updated (2026-12-29)",
+  "asOfDate": "2026-12-30",
+  "lastUpdated": "2026-12-30 (Official NSE Bhavcopy + Daily Indices)",
+  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-30, min vol 50,000)",
+  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-30, min vol 50,000)",
+  "marketStatus": "EOD Updated (2026-12-30)",
   "indices": [
     {
       "id": "NIFTY_50",
       "name": "NIFTY 50",
       "exchange": "NSE",
-      "close": 25274.85,
-      "change": -115.8,
-      "pctChange": -0.46,
-      "prevClose": 25390.65,
-      "dayLow": 25141.8,
-      "dayHigh": 25428.95,
+      "close": 25078.65,
+      "change": -196.2,
+      "pctChange": -0.78,
+      "prevClose": 25274.85,
+      "dayLow": 25027.25,
+      "dayHigh": 25496.3,
       "advances": 8,
       "declines": 42
     },
@@ -22,12 +22,12 @@
       "id": "SENSEX",
       "name": "BSE SENSEX",
       "exchange": "BSE",
-      "close": 82181.98,
-      "change": -337.1,
-      "pctChange": -0.41,
-      "prevClose": 82519.08,
-      "dayLow": 81795.52,
-      "dayHigh": 82747.95,
+      "close": 81642.69,
+      "change": -539.29,
+      "pctChange": -0.66,
+      "prevClose": 82181.98,
+      "dayLow": 81465.57,
+      "dayHigh": 82940.27,
       "advances": 6,
       "declines": 24
     }
@@ -35,37 +35,37 @@
   "broaderIndices": [
     {
       "name": "Nifty MidCap 100",
-      "pctChange": -0.22
+      "pctChange": -0.87
     },
     {
       "name": "Nifty SmallCap 100",
-      "pctChange": -0.14
+      "pctChange": -1.94
     }
   ],
   "sectors": [
     {
       "name": "Nifty IT",
-      "pctChange": -0.37
+      "pctChange": -0.01
     },
     {
       "name": "Nifty FMCG",
-      "pctChange": -0.35
+      "pctChange": -1.81
     },
     {
       "name": "Nifty Realty",
-      "pctChange": -0.86
+      "pctChange": 0.04
     },
     {
       "name": "Nifty Auto",
-      "pctChange": -0.1
+      "pctChange": -0.83
     },
     {
       "name": "Nifty Bank",
-      "pctChange": -0.86
+      "pctChange": -0.31
     },
     {
       "name": "Nifty Pharma",
-      "pctChange": 0.54
+      "pctChange": -0.25
     }
   ],
   "history": [
@@ -131,190 +131,197 @@
       "niftyPct": -0.46,
       "sensex": 82181.98,
       "sensexPct": -0.41
+    },
+    {
+      "date": "30 Dec",
+      "nifty": 25078.65,
+      "niftyPct": -0.78,
+      "sensex": 81642.69,
+      "sensexPct": -0.66
     }
   ],
   "gainers": [
     {
+      "symbol": "SHEMAROO",
+      "name": "SHEMAROO ENTER. LTD.",
+      "exchange": "NSE",
+      "price": 77.95,
+      "pctChange": 20.0,
+      "volumeText": "76,700",
+      "volumeNum": 76700
+    },
+    {
+      "symbol": "UJINPHARMA",
+      "name": "UJIN PHARMA LIMITED",
+      "exchange": "NSE",
+      "price": 203.66,
+      "pctChange": 19.32,
+      "volumeText": "71,962,648",
+      "volumeNum": 71962648
+    },
+    {
+      "symbol": "MASKINVEST",
+      "name": "MASK INVESTMENTS LIMITED",
+      "exchange": "NSE",
+      "price": 195.03,
+      "pctChange": 16.74,
+      "volumeText": "120,863",
+      "volumeNum": 120863
+    },
+    {
+      "symbol": "NDLVENTURE",
+      "name": "NDL VENTURES LIMITED",
+      "exchange": "NSE",
+      "price": 126.17,
+      "pctChange": 13.46,
+      "volumeText": "277,497",
+      "volumeNum": 277497
+    },
+    {
+      "symbol": "MPIMANIPAL",
+      "name": "MANIPAL PAYMENT & IDE S L",
+      "exchange": "NSE",
+      "price": 299.3,
+      "pctChange": 10.54,
+      "volumeText": "26,809,188",
+      "volumeNum": 26809188
+    },
+    {
+      "symbol": "RBZJEWEL",
+      "name": "RBZ JEWELLERS LIMITED",
+      "exchange": "NSE",
+      "price": 165.48,
+      "pctChange": 10.08,
+      "volumeText": "653,495",
+      "volumeNum": 653495
+    },
+    {
+      "symbol": "ANMOL",
+      "name": "ANMOL INDIA LIMITED",
+      "exchange": "NSE",
+      "price": 12.39,
+      "pctChange": 9.94,
+      "volumeText": "151,800",
+      "volumeNum": 151800
+    },
+    {
       "symbol": "TIJARIA",
       "name": "TIJARIA POLYPIPES LTD",
       "exchange": "NSE",
-      "price": 6.24,
-      "pctChange": 20.0,
-      "volumeText": "745,366",
-      "volumeNum": 745366
+      "price": 6.86,
+      "pctChange": 9.94,
+      "volumeText": "202,988",
+      "volumeNum": 202988
+    },
+    {
+      "symbol": "AXISCADES",
+      "name": "AXISCADES TECH LTD",
+      "exchange": "NSE",
+      "price": 1862.7,
+      "pctChange": 9.44,
+      "volumeText": "2,420,480",
+      "volumeNum": 2420480
     },
     {
       "symbol": "TIERAMET",
       "name": "TIERAMET LIMITED",
       "exchange": "NSE",
-      "price": 208.3,
-      "pctChange": 19.99,
-      "volumeText": "658,480",
-      "volumeNum": 658480
-    },
-    {
-      "symbol": "MANIKA",
-      "name": "MANIKA PLASTECH LIMITED",
-      "exchange": "NSE",
-      "price": 48.31,
-      "pctChange": 19.37,
-      "volumeText": "3,621,428",
-      "volumeNum": 3621428
-    },
-    {
-      "symbol": "SCPL",
-      "name": "SHEETAL COOL PRODUCTS LTD",
-      "exchange": "NSE",
-      "price": 929.35,
-      "pctChange": 13.86,
-      "volumeText": "1,209,975",
-      "volumeNum": 1209975
-    },
-    {
-      "symbol": "SKYWAYS",
-      "name": "SKYWAYS AIR SERVICES LTD",
-      "exchange": "NSE",
-      "price": 123.87,
-      "pctChange": 13.06,
-      "volumeText": "66,849,564",
-      "volumeNum": 66849564
-    },
-    {
-      "symbol": "VMSTMT",
-      "name": "VMS TMT LIMITED",
-      "exchange": "NSE",
-      "price": 39.96,
-      "pctChange": 12.6,
-      "volumeText": "391,012",
-      "volumeNum": 391012
-    },
-    {
-      "symbol": "SYNCOMF",
-      "name": "SYNCOM FORMU (I) LTD",
-      "exchange": "NSE",
-      "price": 32.21,
-      "pctChange": 12.54,
-      "volumeText": "216,733,670",
-      "volumeNum": 216733670
-    },
-    {
-      "symbol": "BAJAJHCARE",
-      "name": "BAJAJ HEALTHCARE LIMITED",
-      "exchange": "NSE",
-      "price": 543.45,
-      "pctChange": 12.01,
-      "volumeText": "23,276,790",
-      "volumeNum": 23276790
-    },
-    {
-      "symbol": "BIRLAPREC",
-      "name": "BIRLA PRECISION TECH L",
-      "exchange": "NSE",
-      "price": 58.58,
-      "pctChange": 9.99,
-      "volumeText": "493,734",
-      "volumeNum": 493734
-    },
-    {
-      "symbol": "MOTISONS",
-      "name": "MOTISONS JEWELLERS LTD",
-      "exchange": "NSE",
-      "price": 7.82,
-      "pctChange": 9.99,
-      "volumeText": "43,542,829",
-      "volumeNum": 43542829
+      "price": 225.4,
+      "pctChange": 8.21,
+      "volumeText": "1,006,567",
+      "volumeNum": 1006567
     }
   ],
   "losers": [
     {
-      "symbol": "GCSL",
-      "name": "GRETEX CORPORATE SERVICES",
+      "symbol": "PATANJALI",
+      "name": "PATANJALI FOODS LIMITED",
       "exchange": "NSE",
-      "price": 562.45,
-      "pctChange": -20.0,
-      "volumeText": "1,017,294",
-      "volumeNum": 1017294
+      "price": 228.45,
+      "pctChange": -23.08,
+      "volumeText": "83,898,825",
+      "volumeNum": 83898825
     },
     {
-      "symbol": "ONEPOINT",
-      "name": "ONE POINT ONE SOL LTD",
+      "symbol": "CUPID",
+      "name": "CUPID LIMITED",
       "exchange": "NSE",
-      "price": 61.52,
-      "pctChange": -18.97,
-      "volumeText": "34,575,195",
-      "volumeNum": 34575195
+      "price": 292.05,
+      "pctChange": -23.0,
+      "volumeText": "85,259,740",
+      "volumeNum": 85259740
     },
     {
-      "symbol": "CYIENTDLM",
-      "name": "CYIENT DLM LIMITED",
+      "symbol": "AONESTEELS",
+      "name": "A-ONE STEELS INDIA LTD",
       "exchange": "NSE",
-      "price": 620.4,
-      "pctChange": -16.72,
-      "volumeText": "7,725,010",
-      "volumeNum": 7725010
+      "price": 385.75,
+      "pctChange": -19.99,
+      "volumeText": "2,276,805",
+      "volumeNum": 2276805
     },
     {
-      "symbol": "COMSYN",
-      "name": "COMMERCIAL SYN BAGS LTD",
+      "symbol": "TFCILTD",
+      "name": "TOURISM FINANCE CORP. OF",
       "exchange": "NSE",
-      "price": 114.8,
-      "pctChange": -10.0,
-      "volumeText": "152,771",
-      "volumeNum": 152771
+      "price": 124.87,
+      "pctChange": -19.78,
+      "volumeText": "12,584,136",
+      "volumeNum": 12584136
     },
     {
-      "symbol": "SHREEJISPG",
-      "name": "SHREEJI SHIPPING GLOBAL L",
+      "symbol": "TECHNOCRAF",
+      "name": "TECHNOCRAFT VENTURES LTD",
       "exchange": "NSE",
-      "price": 760.05,
-      "pctChange": -10.0,
-      "volumeText": "4,162,479",
-      "volumeNum": 4162479
+      "price": 397.7,
+      "pctChange": -19.51,
+      "volumeText": "2,161,794",
+      "volumeNum": 2161794
     },
     {
-      "symbol": "AGIIL",
-      "name": "AGI INFRA LIMITED",
+      "symbol": "JSLL",
+      "name": "JEENA SIKHO LIFECARE LTD",
       "exchange": "NSE",
-      "price": 178.75,
-      "pctChange": -9.99,
-      "volumeText": "181,039",
-      "volumeNum": 181039
+      "price": 221.4,
+      "pctChange": -19.34,
+      "volumeText": "4,293,055",
+      "volumeNum": 4293055
     },
     {
-      "symbol": "AEROPLANE",
-      "name": "AMIR CHAND JAG KUM (E) L",
+      "symbol": "PANORAMA",
+      "name": "PANORAMA STUDIOS INTL. L",
       "exchange": "NSE",
-      "price": 212.91,
-      "pctChange": -9.99,
-      "volumeText": "1,679,580",
-      "volumeNum": 1679580
+      "price": 45.39,
+      "pctChange": -18.35,
+      "volumeText": "1,822,489",
+      "volumeNum": 1822489
     },
     {
-      "symbol": "GENCON",
-      "name": "GENERIC ENG CONS PROJ LTD",
+      "symbol": "SBC",
+      "name": "SBC EXPORTS LIMITED",
       "exchange": "NSE",
-      "price": 13.88,
-      "pctChange": -9.99,
-      "volumeText": "1,069,160",
-      "volumeNum": 1069160
+      "price": 65.19,
+      "pctChange": -16.84,
+      "volumeText": "44,311,920",
+      "volumeNum": 44311920
     },
     {
-      "symbol": "RATNAVEER",
-      "name": "RATNAVEER PRECISION ENG L",
+      "symbol": "BLSPOLY",
+      "name": "BLS POLYMERS LIMITED",
       "exchange": "NSE",
-      "price": 240.2,
-      "pctChange": -9.99,
-      "volumeText": "329,726",
-      "volumeNum": 329726
+      "price": 220.95,
+      "pctChange": -16.31,
+      "volumeText": "6,512,343",
+      "volumeNum": 6512343
     },
     {
-      "symbol": "STYLEBAAZA",
-      "name": "BAAZAR STYLE RETAIL LTD",
+      "symbol": "ONIDA",
+      "name": "ONIDA ELECTRONICS LIMITED",
       "exchange": "NSE",
-      "price": 567.7,
-      "pctChange": -9.95,
-      "volumeText": "3,683,491",
-      "volumeNum": 3683491
+      "price": 16.97,
+      "pctChange": -13.46,
+      "volumeText": "3,078,676",
+      "volumeNum": 3078676
     }
   ],
   "sources": {
@@ -324,8 +331,8 @@
     "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
   },
   "nseMarketBreadth": {
-    "advances": 572,
-    "declines": 1005
+    "advances": 315,
+    "declines": 1392
   },
-  "indicesAsOfDate": "2026-12-29"
+  "indicesAsOfDate": "2026-12-30"
 }
