@@ -66,6 +66,7 @@
       <button type="button" data-tab="overview" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900">Overview</button>
       <button type="button" data-tab="movers" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Top Movers</button>
       <button type="button" data-tab="trends" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Trends &amp; Memory</button>
+      <button type="button" data-tab="news" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">News &amp; Deals</button>
       <button type="button" data-tab="watchlist" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Watchlist <span id="watchlistCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-slate-700">0</span></button>
     </nav>
 
@@ -260,6 +261,54 @@
             </thead>
             <tbody id="watchlistBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
           </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: NEWS & BULK/BLOCK DEALS -->
+    <section id="tab-news" class="tab-panel hidden fade-in space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-semibold">Latest Market News</h2>
+              <p id="newsMeta" class="text-xs text-slate-500 dark:text-slate-400">Auto-updated daily via public Indian market RSS feeds.</p>
+            </div>
+          </div>
+          <div id="newsList" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="text-base font-semibold">Smart Money: Bulk &amp; Block Deals</h2>
+              <p id="dealsMeta" class="text-xs text-slate-500 dark:text-slate-400">Official NSE large-investor deals (updated daily).</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-deal-side="ALL" class="deal-side-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900">All</button>
+              <button type="button" data-deal-side="BUY" class="deal-side-btn px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">Buy</button>
+              <button type="button" data-deal-side="SELL" class="deal-side-btn px-2.5 py-1 rounded-md text-xs font-medium bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300">Sell</button>
+            </div>
+          </div>
+          <input id="dealSearchInput" type="search" placeholder="Filter by stock or investor name..." class="w-full mb-3 px-3 py-1.5 rounded-lg text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400" />
+          <div id="dealsEmpty" class="py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+            No bulk/block deals synced yet. Run the GitHub Action once after pushing Phase 2, or view directly on
+            <a href="https://www.nseindia.com/report-detail/display-bulk-and-block-deals" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-800 dark:hover:text-slate-200">NSE Bulk &amp; Block Deals</a>.
+          </div>
+          <div class="overflow-x-auto" id="dealsTableWrap">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wider">
+                  <th class="py-2 pr-2">Stock</th>
+                  <th class="py-2 px-1">Client / Investor</th>
+                  <th class="py-2 px-1">Side</th>
+                  <th class="py-2 px-1 text-right">Qty</th>
+                  <th class="py-2 pl-1 text-right">Price (₹)</th>
+                </tr>
+              </thead>
+              <tbody id="dealsBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
@@ -1102,6 +1151,10 @@
     const state = {
       memory: EMBEDDED_MEMORY,
       watchlist: [],
+      news: { lastUpdated: '', status: 'pending', items: [] },
+      deals: { lastUpdated: '', status: 'pending', items: [] },
+      dealSideFilter: 'ALL',
+      dealSearch: '',
       data: EMBEDDED_DATA,
       activeTab: 'overview',
       trendIndex: 'nifty',
@@ -1470,6 +1523,8 @@
       saveWatchlist();
       renderMovers();
       renderWatchlist();
+      renderNews();
+      renderDeals();
     }
 
     function riskBadge(vol) {
@@ -1561,6 +1616,70 @@
       }).join('');
     }
 
+    function renderNews() {
+      const wrap = document.getElementById('newsList');
+      const meta = document.getElementById('newsMeta');
+      if (!wrap) return;
+      const items = (state.news && state.news.items) || [];
+      if (meta && state.news && state.news.lastUpdated) {
+        meta.textContent = `Updated: ${state.news.lastUpdated.replace('T', ' ').replace('Z', ' UTC')} (${items.length} headlines)`;
+      }
+      if (!items.length) {
+        wrap.innerHTML = `<div class="py-8 text-center text-xs text-slate-500 dark:text-slate-400">No news headlines synced yet. Once Phase 2 is pushed, run the GitHub Action once (or wait for the 4:15 PM IST run) to populate live market news here.</div>`;
+        return;
+      }
+      wrap.innerHTML = items.map(n => `
+        <article class="p-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300">${escapeAttr(n.source || 'Market News')}</span>
+            <span class="text-[10px] text-slate-400">${escapeAttr((n.pubDate || '').slice(0, 22))}</span>
+          </div>
+          <a href="${escapeAttr(n.link)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold hover:underline leading-snug block">${escapeAttr(n.title)}</a>
+          ${n.summary ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeAttr(n.summary)}</p>` : ''}
+        </article>`).join('');
+    }
+
+    function renderDeals() {
+      const body = document.getElementById('dealsBody');
+      const empty = document.getElementById('dealsEmpty');
+      const wrap = document.getElementById('dealsTableWrap');
+      const meta = document.getElementById('dealsMeta');
+      if (!body || !empty || !wrap) return;
+
+      const all = (state.deals && state.deals.items) || [];
+      if (meta && state.deals && state.deals.lastUpdated) {
+        meta.textContent = `Updated: ${state.deals.lastUpdated.replace('T', ' ').replace('Z', ' UTC')} (${all.length} deals)`;
+      }
+
+      const q = state.dealSearch.trim().toLowerCase();
+      const filtered = all.filter(d => {
+        const sideOk = state.dealSideFilter === 'ALL' || d.side === state.dealSideFilter;
+        const qOk = !q || (d.symbol || '').toLowerCase().includes(q) || (d.name || '').toLowerCase().includes(q) || (d.client || '').toLowerCase().includes(q);
+        return sideOk && qOk;
+      });
+
+      if (!filtered.length) {
+        body.innerHTML = '';
+        empty.classList.remove('hidden');
+        wrap.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      wrap.classList.remove('hidden');
+      body.innerHTML = filtered.map(d => {
+        const isBuy = d.side === 'BUY';
+        return `
+          <tr>
+            <td class="py-2 pr-2 font-medium">${escapeAttr(d.symbol)}<div class="text-[10px] text-slate-400">${escapeAttr(d.type)}</div></td>
+            <td class="py-2 px-1 text-slate-600 dark:text-slate-300">${escapeAttr(d.client)}</td>
+            <td class="py-2 px-1"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold ${isBuy ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' : 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'}">${escapeAttr(d.side)}</span></td>
+            <td class="py-2 px-1 text-right tabular-nums">${escapeAttr(d.quantity)}</td>
+            <td class="py-2 pl-1 text-right tabular-nums">${escapeAttr(d.price)}</td>
+          </tr>`;
+      }).join('');
+    }
+
     function applyTheme(dark) {
       state.darkMode = dark;
       document.documentElement.classList.toggle('dark', dark);
@@ -1640,6 +1759,37 @@
         const btn = e.target.closest('.remove-watch-btn');
         if (btn) toggleWatchlist(btn.dataset.remove);
       });
+
+      document.querySelectorAll('.deal-side-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dealSideFilter = btn.dataset.dealSide;
+          document.querySelectorAll('.deal-side-btn').forEach(b => {
+            const active = b.dataset.dealSide === state.dealSideFilter;
+            if (b.dataset.dealSide === 'ALL') {
+              b.className = active
+                ? 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+                : 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300';
+            } else if (b.dataset.dealSide === 'BUY') {
+              b.className = active
+                ? 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-600 text-white'
+                : 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300';
+            } else {
+              b.className = active
+                ? 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-600 text-white'
+                : 'deal-side-btn px-2.5 py-1 rounded-md text-xs font-medium bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300';
+            }
+          });
+          renderDeals();
+        });
+      });
+
+      const dSearch = document.getElementById('dealSearchInput');
+      if (dSearch) {
+        dSearch.addEventListener('input', e => {
+          state.dealSearch = e.target.value;
+          renderDeals();
+        });
+      }
 
       const wlForm = document.getElementById('watchlistAddForm');
       if (wlForm) {
@@ -1738,6 +1888,28 @@
             state.memory = mem;
             renderMemory();
             renderWatchlist();
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const nResp = await fetch('./data/news.json', { cache: 'no-store' });
+        if (nResp.ok) {
+          const nj = await nResp.json();
+          if (nj && Array.isArray(nj.items)) {
+            state.news = nj;
+            renderNews();
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const dlResp = await fetch('./data/deals.json', { cache: 'no-store' });
+        if (dlResp.ok) {
+          const dj = await dlResp.json();
+          if (dj && Array.isArray(dj.items)) {
+            state.deals = dj;
+            renderDeals();
           }
         }
       } catch (_) {}
@@ -1939,6 +2111,16 @@
         } else if (matched) {
           const dir = matched.pctChange >= 0 ? 'up' : 'down';
           reply = `${matched.name} (${matched.symbol !== '—' ? matched.symbol : 'symbol not listed'}) is at ${matched.price} rupees, ${dir} ${Math.abs(matched.pctChange)} percent, with volume of ${matched.volumeText}. It is on the ${matched.kind}s list for ${state.data.asOfDate}.`;
+        } else if (q.includes('news') || q.includes('headline')) {
+          const items = (state.news && state.news.items) || [];
+          reply = items.length
+            ? `Here are the top headlines: ${items.slice(0, 3).map(i => `${i.source}: ${i.title}`).join('. ')}.`
+            : 'No live news headlines are synced yet. Run the GitHub Action after pushing Phase 2 to populate daily market news.';
+        } else if (q.includes('deal') || q.includes('investor') || q.includes('bulk') || q.includes('block') || q.includes('smart money')) {
+          const deals = (state.deals && state.deals.items) || [];
+          reply = deals.length
+            ? `Latest large deals include: ${deals.slice(0, 3).map(d => `${d.client} ${d.side.toLowerCase()} ${d.symbol} at ${d.price} rupees`).join('. ')}.`
+            : 'No bulk or block deals are synced yet. Once Phase 2 runs in GitHub Actions, large NSE deals will appear in the News and Deals tab.';
         } else if (q.includes('dark')) {
           applyTheme(true);
           reply = 'Switched to dark mode.';
