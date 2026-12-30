@@ -1,6 +1,407 @@
 {
-  "lastUpdated": "",
-  "status": "pending",
+  "lastUpdated": "2026-12-30T09:39:43Z",
+  "status": "ok",
   "sourceUrl": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals",
-  "items": []
+  "items": [
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "ACETEC",
+      "name": "Acetech E-Commerce Ltd",
+      "client": "ARIHANT CAPITAL MARKETS LIMITED",
+      "side": "BUY",
+      "quantity": "2400",
+      "price": "82.55"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "ATALREAL",
+      "name": "Atal Realtech Limited",
+      "client": "VENKATESHWARA INDUSTRIAL PROMOTION CO LIMITED",
+      "side": "BUY",
+      "quantity": "642000",
+      "price": "13.82"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "PLUTUS WEALTH MANAGEMENT LLP",
+      "side": "BUY",
+      "quantity": "203072",
+      "price": "535.27"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "MICROCURVES TRADING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1180061",
+      "price": "537.28"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "BLITZQUANT RESEARCH LLP",
+      "side": "BUY",
+      "quantity": "376407",
+      "price": "540.00"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "473653",
+      "price": "531.45"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "239736",
+      "price": "537.36"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "530934",
+      "price": "537.30"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "PLUSWEALTH CAPITAL MANAGEMENT LLP",
+      "side": "BUY",
+      "quantity": "263452",
+      "price": "533.79"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "QE SECURITIES LLP",
+      "side": "BUY",
+      "quantity": "703540",
+      "price": "531.13"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "IRAGE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "318054",
+      "price": "540.28"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "ALPHAGREP SECURITIES PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "285684",
+      "price": "533.79"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "ALGOCORE TRADING LLP",
+      "side": "BUY",
+      "quantity": "675119",
+      "price": "536.51"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "NK SECURITIES RESEARCH PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "233976",
+      "price": "539.11"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "MARWADI SHARES AND FINANCE LTD.",
+      "side": "BUY",
+      "quantity": "170964",
+      "price": "536.20"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "DIPAN MEHTA COMMODITIES PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "448727",
+      "price": "545.21"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "ELIXIR WEALTH MANAGEMENT PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "456355",
+      "price": "536.14"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
+      "client": "J4S FINANCIAL SOLUTIONS LLP",
+      "side": "BUY",
+      "quantity": "237239",
+      "price": "531.92"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "DALBHARAT",
+      "name": "Dalmia Bharat Limited",
+      "client": "SBI MUTUAL FUND",
+      "side": "BUY",
+      "quantity": "1950123",
+      "price": "1353.20"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "DBSTOCKBRO",
+      "name": "DB (Int) Stock Brokers",
+      "client": "VAIBHAV  GANGWAL",
+      "side": "BUY",
+      "quantity": "381737",
+      "price": "31.66"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "DOLLAR",
+      "name": "Dollar Industries Limited",
+      "client": "DOLLAR HOLDINGS PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "400000",
+      "price": "240.05"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "ECOFUEL",
+      "name": "Eco Fuel Systems Ind Ltd",
+      "client": "SAPHIRE DEVELOPERS PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "270000",
+      "price": "90.00"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "GCSL",
+      "name": "Gretex Corporate Services",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "146431",
+      "price": "562.75"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "GCSL",
+      "name": "Gretex Corporate Services",
+      "client": "L7 HITECH PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "22300",
+      "price": "582.07"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "GENCON",
+      "name": "Generic Eng Cons Proj Ltd",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "425000",
+      "price": "13.88"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1481788",
+      "price": "139.52"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "MICROCURVES TRADING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "957801",
+      "price": "139.29"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "1750016",
+      "price": "129.18"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "722733",
+      "price": "129.85"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "SETU SECURITIES PVT LTD",
+      "side": "BUY",
+      "quantity": "1700761",
+      "price": "132.25"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "AVANEESH TRADING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1300000",
+      "price": "129.18"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "PRIJAL TRADEFIN LLP",
+      "side": "BUY",
+      "quantity": "1158501",
+      "price": "132.84"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "IVALUE",
+      "name": "Ivalue Infosolutions Ltd",
+      "client": "QE SECURITIES LLP",
+      "side": "BUY",
+      "quantity": "343112",
+      "price": "331.39"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "IVALUE",
+      "name": "Ivalue Infosolutions Ltd",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "294485",
+      "price": "331.84"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MANIKA",
+      "name": "Manika Plastech Limited",
+      "client": "JYOTHI KAILASH KABRA",
+      "side": "BUY",
+      "quantity": "1074889",
+      "price": "47.36"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MARSONS",
+      "name": "Marsons Limited",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1250138",
+      "price": "99.13"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MARSONS",
+      "name": "Marsons Limited",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "514673",
+      "price": "95.89"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MARSONS",
+      "name": "Marsons Limited",
+      "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1101800",
+      "price": "96.15"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MARSONS",
+      "name": "Marsons Limited",
+      "client": "NIVESH MANDI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "965178",
+      "price": "97.60"
+    },
+    {
+      "type": "Bulk",
+      "date": "29-DEC-2026",
+      "symbol": "MKJEWELS",
+      "name": "MK Sons Fine Jewels Ltd",
+      "client": "QE SECURITIES LLP",
+      "side": "BUY",
+      "quantity": "891137",
+      "price": "200.53"
+    }
+  ]
 }
