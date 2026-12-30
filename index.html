@@ -50,6 +50,10 @@
         <select id="datePicker" class="px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400" title="Browse archived trading days">
           <option value="latest">Latest (2026-12-24)</option>
         </select>
+        <button id="voiceHoverToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-pressed="false" title="Turn on to hear plain-English explanations when hovering over charts, cards, or stocks">
+          <span id="voiceHoverIcon">🔇</span>
+          <span id="voiceHoverLabel">Voice Guide</span>
+        </button>
         <button id="themeToggle" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" aria-label="Toggle dark mode">
           <span id="themeIcon">🌙</span>
           <span id="themeLabel">Dark</span>
@@ -61,7 +65,8 @@
     <nav class="flex items-center gap-2 mt-5 mb-6 overflow-x-auto pb-1" aria-label="Dashboard sections">
       <button type="button" data-tab="overview" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold whitespace-nowrap transition-colors bg-slate-900 text-white dark:bg-white dark:text-slate-900">Overview</button>
       <button type="button" data-tab="movers" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Top Movers</button>
-      <button type="button" data-tab="deploy" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Go Live (Free URL)</button>
+      <button type="button" data-tab="trends" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Trends &amp; Memory</button>
+      <button type="button" data-tab="watchlist" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Watchlist <span id="watchlistCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-slate-700">0</span></button>
     </nav>
 
     <!-- TAB 1: OVERVIEW -->
@@ -77,34 +82,49 @@
         <div class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div>
-              <h2 class="text-base font-semibold">Recent Closing Trend</h2>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Verified daily closes (21–24 Dec 2026)</p>
+              <div class="flex items-center gap-2">
+                <h2 class="text-base font-semibold">Recent Closing Trend</h2>
+                <button type="button" data-explain="trend" class="explain-btn text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">🔊 Explain</button>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Daily closing points for the selected index</p>
             </div>
             <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 bg-slate-50 dark:bg-slate-950">
               <button type="button" data-index="nifty" class="chart-idx-btn px-3 py-1 rounded-md text-xs font-semibold bg-white dark:bg-slate-800 shadow-sm text-slate-900 dark:text-white">NIFTY 50</button>
               <button type="button" data-index="sensex" class="chart-idx-btn px-3 py-1 rounded-md text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">SENSEX</button>
             </div>
           </div>
+          <div id="trendTakeaway" class="mb-3 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"></div>
           <div class="relative h-64 sm:h-72">
             <canvas id="trendChart"></canvas>
           </div>
+          <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400">How to read: A line going <strong>up</strong> means Indian big-company stocks gained value. A line going <strong>down</strong> means sellers were stronger.</p>
         </div>
 
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
           <div class="mb-4">
-            <h2 class="text-base font-semibold">Sector Performance</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Daily % change on 24 Dec 2026</p>
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-semibold">Sector Performance</h2>
+              <button type="button" data-explain="sectors" class="explain-btn text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">🔊 Explain</button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Daily % change across major sectors</p>
           </div>
+          <div id="sectorTakeaway" class="mb-3 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"></div>
           <div class="relative h-64 sm:h-72">
             <canvas id="sectorChart"></canvas>
           </div>
+          <p class="mt-2 text-[11px] text-slate-500 dark:text-slate-400"><span class="text-emerald-600 font-semibold">Green bar (right)</span> = sector went up · <span class="text-rose-600 font-semibold">Red bar (left)</span> = sector went down.</p>
         </div>
       </div>
 
       <!-- Market Breadth Summary -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-        <h2 class="text-base font-semibold mb-4">Index Breadth (Advances vs. Declines)</h2>
+        <div class="flex items-center justify-between gap-2 mb-4">
+          <h2 class="text-base font-semibold">Index Breadth (Advances vs. Declines)</h2>
+          <button type="button" data-explain="breadth" class="explain-btn text-xs px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors">🔊 Explain</button>
+        </div>
+        <div id="breadthTakeaway" class="mb-4 px-3 py-2 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"></div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="breadthGrid"></div>
+        <p class="mt-3 text-[11px] text-slate-500 dark:text-slate-400"><span class="text-emerald-600 font-semibold">Green</span> = stocks that closed higher · <span class="text-rose-600 font-semibold">Red</span> = stocks that closed lower.</p>
       </div>
     </section>
 
@@ -128,6 +148,7 @@
           <table class="w-full text-sm text-left border-collapse">
             <thead>
               <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-2 font-medium w-8 text-center" title="Save to Watchlist">★</th>
                 <th class="py-2.5 pr-3 font-medium">Company</th>
                 <th class="py-2.5 px-2 font-medium">Symbol</th>
                 <th class="py-2.5 px-2 font-medium">Type</th>
@@ -160,46 +181,85 @@
       </div>
     </section>
 
-    <!-- TAB 3: GO LIVE GUIDE -->
-    <section id="tab-deploy" class="tab-panel hidden fade-in space-y-4">
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-lg font-semibold">Publish as a Free Auto-Updating Public Website</h2>
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300" id="checklistProgress">0 / 3 done</span>
-        </div>
-        <p class="text-sm text-slate-600 dark:text-slate-300 mb-5">
-          Because NSE and BSE block direct browser requests, the companion <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">indian-stocks-live-site.zip</code> includes a GitHub Action that runs automatically every weekday at <strong>4:15 PM IST</strong>, updates <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">data/latest.json</code>, and refreshes your public link for free — no manual exports needed.
+    <!-- TAB 3: TRENDS & MEMORY -->
+    <section id="tab-trends" class="tab-panel hidden fade-in space-y-5">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="memoryKpiGrid"></div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <h2 class="text-base font-semibold mb-1">How Your Persistent Memory Works</h2>
+        <p id="memorySummaryText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+          Every weekday after market close, GitHub Actions updates <code class="font-mono">data/memory.json</code> with accumulated patterns across every archived day (streaks, average volume, volatility, and repeat movers). The longer your site runs, the smarter this view and your AI Voice Agent become.
         </p>
+      </div>
 
-        <div class="space-y-3" id="deployChecklist">
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
-            <input type="checkbox" data-step="step1" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
-            <div>
-              <p class="text-sm font-semibold">1. Create a public GitHub repo &amp; upload the unzipped folder</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Include <code class="font-mono">index.html</code>, <code class="font-mono">data/latest.json</code>, <code class="font-mono">scripts/fetch_eod.py</code>, and <code class="font-mono">.github/workflows/update-eod.yml</code>.</p>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
-            <input type="checkbox" data-step="step2" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
-            <div>
-              <p class="text-sm font-semibold">2. Turn on GitHub Pages</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Open <strong>Settings → Pages</strong>, choose <strong>Deploy from a branch</strong>, select <code class="font-mono">main</code> / <code class="font-mono">/ (root)</code>, and click <strong>Save</strong>.</p>
-            </div>
-          </label>
-
-          <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors">
-            <input type="checkbox" data-step="step3" class="deploy-check mt-1 w-4 h-4 rounded border-slate-300 accent-slate-900 dark:accent-white" />
-            <div>
-              <p class="text-sm font-semibold">3. Enable automated daily writes</p>
-              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Open <strong>Settings → Actions → General → Workflow permissions</strong>, pick <strong>Read and write permissions</strong>, and click <strong>Save</strong>. Your live link will be <code class="font-mono">https://&lt;username&gt;.github.io/&lt;repo&gt;/</code>.</p>
-            </div>
-          </label>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-emerald-700 dark:text-emerald-400 mb-3">Repeat Top Gainers (Accumulated)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wider">
+                  <th class="py-2 pr-2">Company</th>
+                  <th class="py-2 px-1 text-right">Days</th>
+                  <th class="py-2 px-1 text-right">Avg %</th>
+                  <th class="py-2 pl-1 text-right">Risk</th>
+                </tr>
+              </thead>
+              <tbody id="repeatGainersBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="mt-5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <p class="text-xs text-slate-600 dark:text-slate-300">Shareable URL format: <code class="font-mono font-medium">https://YOUR-USERNAME.github.io/indian-stocks-dashboard/</code></p>
-          <button type="button" id="copyUrlBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors shrink-0">Copy URL template</button>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+          <h3 class="text-sm font-semibold text-rose-700 dark:text-rose-400 mb-3">Repeat Top Losers (Accumulated)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 uppercase tracking-wider">
+                  <th class="py-2 pr-2">Company</th>
+                  <th class="py-2 px-1 text-right">Days</th>
+                  <th class="py-2 px-1 text-right">Avg %</th>
+                  <th class="py-2 pl-1 text-right">Risk</th>
+                </tr>
+              </thead>
+              <tbody id="repeatLosersBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: WATCHLIST -->
+    <section id="tab-watchlist" class="tab-panel hidden fade-in space-y-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base font-semibold">My Watchlist</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Saved privately in your browser — never published to GitHub.</p>
+          </div>
+          <form id="watchlistAddForm" class="flex items-center gap-2 w-full sm:w-auto">
+            <input id="watchlistInput" type="text" placeholder="Add company or symbol..." class="flex-1 sm:w-52 px-3 py-1.5 rounded-lg text-sm bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400" />
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90">Add</button>
+          </form>
+        </div>
+
+        <div id="watchlistEmpty" class="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          No saved stocks yet. Click the <strong>☆</strong> icon next to any stock in <strong>Top Movers</strong>, or add a symbol above.
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse" id="watchlistTable">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2 pr-3">Stock</th>
+                <th class="py-2 px-2 text-right">Last Price (₹)</th>
+                <th class="py-2 px-2 text-right">Last % Chg</th>
+                <th class="py-2 px-2 text-right">Avg Move / Risk</th>
+                <th class="py-2 pl-2 text-right">Remove</th>
+              </tr>
+            </thead>
+            <tbody id="watchlistBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -294,7 +354,754 @@
       }
     };
 
+    const EMBEDDED_MEMORY = {
+  "lastBuilt": "2026-12-30T09:06:39Z",
+  "daysTracked": 1,
+  "firstDate": "2026-12-24",
+  "latestDate": "2026-12-24",
+  "repeatGainers": [
+    {
+      "symbol": "\u2014",
+      "name": "Jubilant Ingrevia Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 14.41,
+      "avgAbsMove": 14.41,
+      "volatility": "High",
+      "avgVolume": 29798052,
+      "lastPrice": 659.65,
+      "lastPct": 14.41,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Gujarat Mineral Development Corporation Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 9.4,
+      "avgAbsMove": 9.4,
+      "volatility": "High",
+      "avgVolume": 36196580,
+      "lastPrice": 470.2,
+      "lastPct": 9.4,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "YES Bank Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 8.23,
+      "avgAbsMove": 8.23,
+      "volatility": "High",
+      "avgVolume": 378551501,
+      "lastPrice": 19.99,
+      "lastPct": 8.23,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Home First Finance Company India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 6.29,
+      "avgAbsMove": 6.29,
+      "volatility": "High",
+      "avgVolume": 1612321,
+      "lastPrice": 962.4,
+      "lastPct": 6.29,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "MMTC Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 5.26,
+      "avgAbsMove": 5.26,
+      "volatility": "Moderate",
+      "avgVolume": 99299164,
+      "lastPrice": 50.85,
+      "lastPct": 5.26,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Inox Wind Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.5,
+      "avgAbsMove": 4.5,
+      "volatility": "Moderate",
+      "avgVolume": 41999523,
+      "lastPrice": 53.15,
+      "lastPct": 4.5,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "LIC Housing Finance Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.35,
+      "avgAbsMove": 4.35,
+      "volatility": "Moderate",
+      "avgVolume": 3500015,
+      "lastPrice": 564.0,
+      "lastPct": 4.35,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Aptus Value Housing Finance India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.28,
+      "avgAbsMove": 4.28,
+      "volatility": "Moderate",
+      "avgVolume": 5027993,
+      "lastPrice": 166.52,
+      "lastPct": 4.28,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Engineers India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 3.93,
+      "avgAbsMove": 3.93,
+      "volatility": "Moderate",
+      "avgVolume": 13775936,
+      "lastPrice": 337.45,
+      "lastPct": 3.93,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Central Mine Planning & Design Institute Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 3.77,
+      "avgAbsMove": 3.77,
+      "volatility": "Moderate",
+      "avgVolume": 4433628,
+      "lastPrice": 223.45,
+      "lastPct": 3.77,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    }
+  ],
+  "repeatLosers": [
+    {
+      "symbol": "\u2014",
+      "name": "Bosch Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -10.4,
+      "avgAbsMove": 10.4,
+      "volatility": "High",
+      "avgVolume": 5000000,
+      "lastPrice": 2930.0,
+      "lastPct": -10.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "SJVN",
+      "name": "SJVN Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -7.4,
+      "avgAbsMove": 7.4,
+      "volatility": "High",
+      "avgVolume": 24400000,
+      "lastPrice": 62.6,
+      "lastPct": -7.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Olectra Greentech Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -5.3,
+      "avgAbsMove": 5.3,
+      "volatility": "Moderate",
+      "avgVolume": 1600000,
+      "lastPrice": 974.8,
+      "lastPct": -5.3,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Sagility Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -5.2,
+      "avgAbsMove": 5.2,
+      "volatility": "Moderate",
+      "avgVolume": 54500000,
+      "lastPrice": 40.5,
+      "lastPct": -5.2,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Black Box Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.7,
+      "avgAbsMove": 4.7,
+      "volatility": "Moderate",
+      "avgVolume": 627600,
+      "lastPrice": 1032.5,
+      "lastPct": -4.7,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Coforge Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.4,
+      "avgAbsMove": 4.4,
+      "volatility": "Moderate",
+      "avgVolume": 1500000,
+      "lastPrice": 2186.6,
+      "lastPct": -4.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Lodha Developers Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.4,
+      "avgAbsMove": 4.4,
+      "volatility": "Moderate",
+      "avgVolume": 655900,
+      "lastPrice": 1193.6,
+      "lastPct": -4.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "DOMS Industries Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.0,
+      "avgAbsMove": 4.0,
+      "volatility": "Moderate",
+      "avgVolume": 49031,
+      "lastPrice": 2238.3,
+      "lastPct": -4.0,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Ola Electric Mobility",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -3.9,
+      "avgAbsMove": 3.9,
+      "volatility": "Moderate",
+      "avgVolume": 69700000,
+      "lastPrice": 28.6,
+      "lastPct": -3.9,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "CGCL",
+      "name": "Capri Global Capital",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -3.8,
+      "avgAbsMove": 3.8,
+      "volatility": "Moderate",
+      "avgVolume": 38500000,
+      "lastPrice": 217.2,
+      "lastPct": -3.8,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    }
+  ],
+  "sectorSummary": [
+    {
+      "name": "Nifty Auto",
+      "avgPctChange": -1.5,
+      "daysSeen": 1
+    },
+    {
+      "name": "Nifty FMCG",
+      "avgPctChange": -2.1,
+      "daysSeen": 1
+    },
+    {
+      "name": "Nifty IT",
+      "avgPctChange": -2.5,
+      "daysSeen": 1
+    },
+    {
+      "name": "Nifty Realty",
+      "avgPctChange": -1.9,
+      "daysSeen": 1
+    }
+  ],
+  "indexPoints": [
+    {
+      "date": "21 Dec",
+      "nifty": 25562.55,
+      "niftyPct": -0.65,
+      "sensex": 83277.82,
+      "sensexPct": -0.45
+    },
+    {
+      "date": "22 Dec",
+      "nifty": 25465.2,
+      "niftyPct": -0.38,
+      "sensex": 82831.56,
+      "sensexPct": -0.54
+    },
+    {
+      "date": "23 Dec",
+      "nifty": 25526.0,
+      "niftyPct": 0.24,
+      "sensex": 82965.33,
+      "sensexPct": 0.16
+    },
+    {
+      "date": "24 Dec",
+      "nifty": 25280.4,
+      "niftyPct": -0.96,
+      "sensex": 82179.2,
+      "sensexPct": -0.95
+    }
+  ],
+  "allTrackedStocks": [
+    {
+      "symbol": "\u2014",
+      "name": "Jubilant Ingrevia Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 14.41,
+      "avgAbsMove": 14.41,
+      "volatility": "High",
+      "avgVolume": 29798052,
+      "lastPrice": 659.65,
+      "lastPct": 14.41,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Gujarat Mineral Development Corporation Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 9.4,
+      "avgAbsMove": 9.4,
+      "volatility": "High",
+      "avgVolume": 36196580,
+      "lastPrice": 470.2,
+      "lastPct": 9.4,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "YES Bank Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 8.23,
+      "avgAbsMove": 8.23,
+      "volatility": "High",
+      "avgVolume": 378551501,
+      "lastPrice": 19.99,
+      "lastPct": 8.23,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Home First Finance Company India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 6.29,
+      "avgAbsMove": 6.29,
+      "volatility": "High",
+      "avgVolume": 1612321,
+      "lastPrice": 962.4,
+      "lastPct": 6.29,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "MMTC Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 5.26,
+      "avgAbsMove": 5.26,
+      "volatility": "Moderate",
+      "avgVolume": 99299164,
+      "lastPrice": 50.85,
+      "lastPct": 5.26,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Inox Wind Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.5,
+      "avgAbsMove": 4.5,
+      "volatility": "Moderate",
+      "avgVolume": 41999523,
+      "lastPrice": 53.15,
+      "lastPct": 4.5,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "LIC Housing Finance Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.35,
+      "avgAbsMove": 4.35,
+      "volatility": "Moderate",
+      "avgVolume": 3500015,
+      "lastPrice": 564.0,
+      "lastPct": 4.35,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Aptus Value Housing Finance India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 4.28,
+      "avgAbsMove": 4.28,
+      "volatility": "Moderate",
+      "avgVolume": 5027993,
+      "lastPrice": 166.52,
+      "lastPct": 4.28,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Engineers India Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 3.93,
+      "avgAbsMove": 3.93,
+      "volatility": "Moderate",
+      "avgVolume": 13775936,
+      "lastPrice": 337.45,
+      "lastPct": 3.93,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Central Mine Planning & Design Institute Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 1,
+      "lossDays": 0,
+      "avgPctChange": 3.77,
+      "avgAbsMove": 3.77,
+      "volatility": "Moderate",
+      "avgVolume": 4433628,
+      "lastPrice": 223.45,
+      "lastPct": 3.77,
+      "lastDate": "2026-12-24",
+      "streakType": "gain",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Bosch Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -10.4,
+      "avgAbsMove": 10.4,
+      "volatility": "High",
+      "avgVolume": 5000000,
+      "lastPrice": 2930.0,
+      "lastPct": -10.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "SJVN",
+      "name": "SJVN Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -7.4,
+      "avgAbsMove": 7.4,
+      "volatility": "High",
+      "avgVolume": 24400000,
+      "lastPrice": 62.6,
+      "lastPct": -7.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Olectra Greentech Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -5.3,
+      "avgAbsMove": 5.3,
+      "volatility": "Moderate",
+      "avgVolume": 1600000,
+      "lastPrice": 974.8,
+      "lastPct": -5.3,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Sagility Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -5.2,
+      "avgAbsMove": 5.2,
+      "volatility": "Moderate",
+      "avgVolume": 54500000,
+      "lastPrice": 40.5,
+      "lastPct": -5.2,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Black Box Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.7,
+      "avgAbsMove": 4.7,
+      "volatility": "Moderate",
+      "avgVolume": 627600,
+      "lastPrice": 1032.5,
+      "lastPct": -4.7,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Coforge Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.4,
+      "avgAbsMove": 4.4,
+      "volatility": "Moderate",
+      "avgVolume": 1500000,
+      "lastPrice": 2186.6,
+      "lastPct": -4.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Lodha Developers Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.4,
+      "avgAbsMove": 4.4,
+      "volatility": "Moderate",
+      "avgVolume": 655900,
+      "lastPrice": 1193.6,
+      "lastPct": -4.4,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "DOMS Industries Ltd.",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -4.0,
+      "avgAbsMove": 4.0,
+      "volatility": "Moderate",
+      "avgVolume": 49031,
+      "lastPrice": 2238.3,
+      "lastPct": -4.0,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "\u2014",
+      "name": "Ola Electric Mobility",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -3.9,
+      "avgAbsMove": 3.9,
+      "volatility": "Moderate",
+      "avgVolume": 69700000,
+      "lastPrice": 28.6,
+      "lastPct": -3.9,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    },
+    {
+      "symbol": "CGCL",
+      "name": "Capri Global Capital",
+      "exchange": "NSE",
+      "appearances": 1,
+      "gainDays": 0,
+      "lossDays": 1,
+      "avgPctChange": -3.8,
+      "avgAbsMove": 3.8,
+      "volatility": "Moderate",
+      "avgVolume": 38500000,
+      "lastPrice": 217.2,
+      "lastPct": -3.8,
+      "lastDate": "2026-12-24",
+      "streakType": "loss",
+      "streakDays": 1
+    }
+  ]
+};
+
     const state = {
+      memory: EMBEDDED_MEMORY,
+      watchlist: [],
       data: EMBEDDED_DATA,
       activeTab: 'overview',
       trendIndex: 'nifty',
@@ -408,7 +1215,78 @@
       };
     }
 
+    const directLabelsPlugin = {
+      id: 'directLabelsPlugin',
+      afterDatasetsDraw(chart) {
+        const { ctx } = chart;
+        const dark = document.documentElement.classList.contains('dark');
+        ctx.save();
+        ctx.font = '600 11px Inter, system-ui, sans-serif';
+        ctx.fillStyle = dark ? '#e2e8f0' : '#0f172a';
+
+        chart.data.datasets.forEach((ds, di) => {
+          const meta = chart.getDatasetMeta(di);
+          if (meta.hidden) return;
+          meta.data.forEach((el, i) => {
+            const val = ds.data[i];
+            if (val === null || val === undefined) return;
+            if (chart.config.type === 'line') {
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'bottom';
+              ctx.fillText(Number(val).toLocaleString('en-IN', { maximumFractionDigits: 0 }), el.x, el.y - 8);
+            } else if (chart.config.type === 'bar') {
+              const txt = `${val >= 0 ? '+' : ''}${Number(val).toFixed(1)}%`;
+              ctx.textBaseline = 'middle';
+              if (val < 0) {
+                ctx.textAlign = 'right';
+                ctx.fillText(txt, el.x - 6, el.y);
+              } else {
+                ctx.textAlign = 'left';
+                ctx.fillText(txt, el.x + 6, el.y);
+              }
+            }
+          });
+        });
+        ctx.restore();
+      }
+    };
+
+    function updatePlainEnglishTakeaways() {
+      const hist = state.data.history || [];
+      const tEl = document.getElementById('trendTakeaway');
+      if (tEl && hist.length >= 2) {
+        const isNifty = state.trendIndex === 'nifty';
+        const label = isNifty ? 'NIFTY 50' : 'BSE SENSEX';
+        const f = hist[0], l = hist[hist.length - 1];
+        const fv = isNifty ? f.nifty : f.sensex;
+        const lv = isNifty ? l.nifty : l.sensex;
+        const diff = lv - fv;
+        const pct = fv ? (diff / fv) * 100 : 0;
+        tEl.textContent = diff >= 0
+          ? `Takeaway: ${label} is UP ${fmtNum(diff)} pts (+${fmtNum(pct)}%) from ${f.date} to ${l.date} — buyers were in control.`
+          : `Takeaway: ${label} is DOWN ${fmtNum(Math.abs(diff))} pts (${fmtNum(pct)}%) from ${f.date} to ${l.date} — sellers were stronger.`;
+      }
+
+      const secs = state.data.sectors || [];
+      const sEl = document.getElementById('sectorTakeaway');
+      if (sEl && secs.length) {
+        const sorted = [...secs].sort((a, b) => a.pctChange - b.pctChange);
+        const worst = sorted[0];
+        const best = sorted[sorted.length - 1];
+        sEl.textContent = `Takeaway: ${worst.name} fell the most (${worst.pctChange}%). ${best.name} held up best (${best.pctChange >= 0 ? '+' : ''}${best.pctChange}%).`;
+      }
+
+      const idxs = state.data.indices || [];
+      const bEl = document.getElementById('breadthTakeaway');
+      if (bEl && idxs.length) {
+        const n = idxs[0];
+        const mood = n.declines > n.advances ? 'mostly negative (more stocks fell than rose)' : 'mostly positive (more stocks rose than fell)';
+        bEl.textContent = `Takeaway: In ${n.name}, ${n.advances} stocks went up and ${n.declines} went down — ${mood}.`;
+      }
+    }
+
     function renderCharts() {
+      updatePlainEnglishTakeaways();
       const colors = getChartColors();
       const history = state.data.history || [];
       const labels = history.map(h => h.date);
@@ -435,6 +1313,7 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 24, right: 16, left: 8 } },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -447,10 +1326,13 @@
             x: { ticks: { color: colors.text }, grid: { display: false } },
             y: { ticks: { color: colors.text, callback: v => Number(v).toLocaleString('en-IN') }, grid: { color: colors.grid } }
           }
-        }
+        },
+        plugins: [directLabelsPlugin]
       });
 
       const sectors = state.data.sectors || [];
+      const minVal = sectors.length ? Math.min(...sectors.map(s => s.pctChange), 0) : -3;
+      const maxVal = sectors.length ? Math.max(...sectors.map(s => s.pctChange), 0) : 1;
       const secCtx = document.getElementById('sectorChart').getContext('2d');
       if (sectorChartInstance) sectorChartInstance.destroy();
       sectorChartInstance = new Chart(secCtx, {
@@ -459,7 +1341,7 @@
           labels: sectors.map(s => s.name),
           datasets: [{
             data: sectors.map(s => s.pctChange),
-            backgroundColor: sectors.map(s => s.pctChange >= 0 ? 'rgba(16, 185, 129, 0.8)' : 'rgba(244, 63, 94, 0.8)'),
+            backgroundColor: sectors.map(s => s.pctChange >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(244, 63, 94, 0.85)'),
             borderRadius: 6
           }]
         },
@@ -467,6 +1349,7 @@
           indexAxis: 'y',
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { left: 6, right: 10 } },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -476,10 +1359,16 @@
             }
           },
           scales: {
-            x: { ticks: { color: colors.text, callback: v => `${v}%` }, grid: { color: colors.grid } },
+            x: {
+              suggestedMin: Math.floor(minVal - 1.1),
+              suggestedMax: Math.ceil(maxVal + (maxVal > 0 ? 1.0 : 0.2)),
+              ticks: { color: colors.text, callback: v => `${v}%` },
+              grid: { color: colors.grid }
+            },
             y: { ticks: { color: colors.text }, grid: { display: false } }
           }
-        }
+        },
+        plugins: [directLabelsPlugin]
       });
     }
 
@@ -521,6 +1410,9 @@
         const isGain = item.pctChange >= 0;
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+            <td class="py-3 pr-2 text-center">
+              <button type="button" data-star="${escapeAttr(item.name)}" class="star-btn text-base leading-none hover:scale-110 transition-transform" title="${isStarred(item.name) ? 'Remove from Watchlist' : 'Save to Watchlist'}">${isStarred(item.name) ? '★' : '☆'}</button>
+            </td>
             <td class="py-3 pr-3 font-medium">${item.name}</td>
             <td class="py-3 px-2 font-mono text-xs text-slate-500 dark:text-slate-400">${item.symbol}</td>
             <td class="py-3 px-2">
@@ -546,24 +1438,127 @@
       if (tab === 'overview') renderCharts();
     }
 
-    function updateChecklistProgress() {
-      const checks = Array.from(document.querySelectorAll('.deploy-check'));
-      const done = checks.filter(c => c.checked).length;
-      document.getElementById('checklistProgress').textContent = `${done} / ${checks.length} done`;
+    function escapeAttr(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
-    function initChecklist() {
-      let saved = {};
-      try { saved = JSON.parse(localStorage.getItem('in_stocks_deploy_steps') || '{}'); } catch (_) {}
-      document.querySelectorAll('.deploy-check').forEach(cb => {
-        cb.checked = Boolean(saved[cb.dataset.step]);
-        cb.addEventListener('change', () => {
-          saved[cb.dataset.step] = cb.checked;
-          try { localStorage.setItem('in_stocks_deploy_steps', JSON.stringify(saved)); } catch (_) {}
-          updateChecklistProgress();
-        });
-      });
-      updateChecklistProgress();
+    function loadWatchlist() {
+      try { state.watchlist = JSON.parse(localStorage.getItem('in_stocks_watchlist') || '[]'); } catch (_) { state.watchlist = []; }
+      if (!Array.isArray(state.watchlist)) state.watchlist = [];
+    }
+
+    function saveWatchlist() {
+      try { localStorage.setItem('in_stocks_watchlist', JSON.stringify(state.watchlist)); } catch (_) {}
+      const badge = document.getElementById('watchlistCountBadge');
+      if (badge) badge.textContent = String(state.watchlist.length);
+    }
+
+    function isStarred(name) {
+      return state.watchlist.some(w => w.toLowerCase() === String(name).toLowerCase());
+    }
+
+    function toggleWatchlist(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return;
+      if (isStarred(clean)) {
+        state.watchlist = state.watchlist.filter(w => w.toLowerCase() !== clean.toLowerCase());
+        showToast(`Removed ${clean} from Watchlist`);
+      } else {
+        state.watchlist.unshift(clean);
+        showToast(`Saved ${clean} to Watchlist`);
+      }
+      saveWatchlist();
+      renderMovers();
+      renderWatchlist();
+    }
+
+    function riskBadge(vol) {
+      if (vol === 'High') return 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300';
+      if (vol === 'Moderate') return 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300';
+      return 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300';
+    }
+
+    function renderMemory() {
+      const mem = state.memory || EMBEDDED_MEMORY;
+      const kpi = document.getElementById('memoryKpiGrid');
+      if (kpi) {
+        kpi.innerHTML = `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs text-slate-500 uppercase tracking-wider">Days Learned</p>
+            <p class="text-2xl font-bold mt-1 tabular-nums">${mem.daysTracked || 0}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${mem.firstDate || '—'} → ${mem.latestDate || '—'}</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs text-slate-500 uppercase tracking-wider">Stocks Tracked</p>
+            <p class="text-2xl font-bold mt-1 tabular-nums">${(mem.allTrackedStocks || []).length}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Unique movers remembered</p>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+            <p class="text-xs text-slate-500 uppercase tracking-wider">Sectors Remembered</p>
+            <p class="text-2xl font-bold mt-1 tabular-nums">${(mem.sectorSummary || []).length}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Auto-updated Mon–Fri</p>
+          </div>`;
+      }
+
+      const gBody = document.getElementById('repeatGainersBody');
+      if (gBody) {
+        gBody.innerHTML = (mem.repeatGainers || []).map(s => `
+          <tr>
+            <td class="py-2 pr-2 font-medium">${s.name}</td>
+            <td class="py-2 px-1 text-right tabular-nums">${s.gainDays}</td>
+            <td class="py-2 px-1 text-right tabular-nums font-semibold text-emerald-600 dark:text-emerald-400">+${fmtNum(s.avgPctChange)}%</td>
+            <td class="py-2 pl-1 text-right"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium ${riskBadge(s.volatility)}">${s.volatility}</span></td>
+          </tr>`).join('');
+      }
+
+      const lBody = document.getElementById('repeatLosersBody');
+      if (lBody) {
+        lBody.innerHTML = (mem.repeatLosers || []).map(s => `
+          <tr>
+            <td class="py-2 pr-2 font-medium">${s.name}</td>
+            <td class="py-2 px-1 text-right tabular-nums">${s.lossDays}</td>
+            <td class="py-2 px-1 text-right tabular-nums font-semibold text-rose-600 dark:text-rose-400">${fmtNum(s.avgPctChange)}%</td>
+            <td class="py-2 pl-1 text-right"><span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium ${riskBadge(s.volatility)}">${s.volatility}</span></td>
+          </tr>`).join('');
+      }
+    }
+
+    function renderWatchlist() {
+      const body = document.getElementById('watchlistBody');
+      const empty = document.getElementById('watchlistEmpty');
+      const table = document.getElementById('watchlistTable');
+      if (!body || !empty || !table) return;
+
+      if (!state.watchlist.length) {
+        body.innerHTML = '';
+        empty.classList.remove('hidden');
+        table.classList.add('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      table.classList.remove('hidden');
+      const pool = (state.memory && state.memory.allTrackedStocks) || [];
+      body.innerHTML = state.watchlist.map(w => {
+        const hit = pool.find(s =>
+          s.name.toLowerCase().includes(w.toLowerCase()) ||
+          (s.symbol !== '—' && s.symbol.toLowerCase() === w.toLowerCase())
+        );
+        const price = hit ? fmtNum(hit.lastPrice) : '—';
+        const pct = hit ? `${hit.lastPct >= 0 ? '+' : ''}${fmtNum(hit.lastPct)}%` : '—';
+        const pctCls = hit ? (hit.lastPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400') : 'text-slate-400';
+        const risk = hit ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium ${riskBadge(hit.volatility)}">${hit.avgAbsMove}% · ${hit.volatility}</span>` : '<span class="text-xs text-slate-400">Not in archive yet</span>';
+        return `
+          <tr>
+            <td class="py-3 pr-3 font-medium">${hit ? hit.name : w}</td>
+            <td class="py-3 px-2 text-right tabular-nums">${price}</td>
+            <td class="py-3 px-2 text-right tabular-nums font-semibold ${pctCls}">${pct}</td>
+            <td class="py-3 px-2 text-right">${risk}</td>
+            <td class="py-3 pl-2 text-right">
+              <button type="button" data-remove="${escapeAttr(w)}" class="remove-watch-btn text-xs px-2 py-1 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-900/30">Remove</button>
+            </td>
+          </tr>`;
+      }).join('');
     }
 
     function applyTheme(dark) {
@@ -636,14 +1631,28 @@
 
       document.getElementById('themeToggle').addEventListener('click', () => applyTheme(!state.darkMode));
 
-      document.getElementById('copyUrlBtn').addEventListener('click', () => {
-        const text = 'https://YOUR-USERNAME.github.io/indian-stocks-dashboard/';
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('URL template copied!')).catch(() => fallbackCopy(text));
-        } else {
-          fallbackCopy(text);
-        }
+      document.getElementById('moversBody').addEventListener('click', e => {
+        const btn = e.target.closest('.star-btn');
+        if (btn) toggleWatchlist(btn.dataset.star);
       });
+
+      document.getElementById('watchlistBody').addEventListener('click', e => {
+        const btn = e.target.closest('.remove-watch-btn');
+        if (btn) toggleWatchlist(btn.dataset.remove);
+      });
+
+      const wlForm = document.getElementById('watchlistAddForm');
+      if (wlForm) {
+        wlForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const inp = document.getElementById('watchlistInput');
+          const val = inp.value.trim();
+          if (!val) return;
+          if (!isStarred(val)) toggleWatchlist(val);
+          else showToast(`${val} is already in Watchlist`);
+          inp.value = '';
+        });
+      }
     }
 
     function fallbackCopy(text) {
@@ -661,6 +1670,8 @@
       renderBreadth();
       renderCharts();
       renderMovers();
+      renderMemory();
+      renderWatchlist();
     }
 
     function populateDatePicker(dates) {
@@ -719,6 +1730,18 @@
         }
       } catch (_) {}
 
+      try {
+        const mResp = await fetch('./data/memory.json', { cache: 'no-store' });
+        if (mResp.ok) {
+          const mem = await mResp.json();
+          if (mem && typeof mem.daysTracked === 'number') {
+            state.memory = mem;
+            renderMemory();
+            renderWatchlist();
+          }
+        }
+      } catch (_) {}
+
       const picker = document.getElementById('datePicker');
       if (picker) {
         picker.addEventListener('change', e => loadSnapshotFor(e.target.value));
@@ -739,9 +1762,312 @@
       renderBreadth();
       renderCharts();
       renderMovers();
-      initChecklist();
+      loadWatchlist();
+      saveWatchlist();
+      renderMemory();
+      renderWatchlist();
       bindEvents();
       loadLiveJsonIfHosted();
+    })();
+  </script>
+
+  <!-- Floating Free Voice Assistant -->
+  <div id="voiceAssistantRoot" class="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div id="voicePanel" class="hidden w-80 sm:w-96 max-w-[calc(100vw-2rem)] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 bg-slate-900 text-white dark:bg-slate-800">
+        <div>
+          <p class="text-sm font-semibold">Market Voice Guide</p>
+          <p class="text-[11px] text-slate-300">Free browser assistant · reads your live data</p>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button id="voiceStopBtn" type="button" class="px-2 py-1 rounded-md text-[11px] bg-slate-700 hover:bg-slate-600 transition-colors" title="Stop speaking">Stop</button>
+          <button id="voiceCloseBtn" type="button" class="px-2 py-1 rounded-md text-xs hover:bg-slate-700 transition-colors" aria-label="Close voice panel">✕</button>
+        </div>
+      </div>
+
+      <div class="p-3 space-y-3">
+        <div id="voiceAnswerBox" class="text-xs leading-relaxed text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 min-h-[76px] max-h-44 overflow-y-auto">
+          Tap the mic, click a quick button below, or press any <strong>🔊 Explain</strong> button next to a graph. Turn on <strong>Voice Guide</strong> at the top to hear explanations when you hover over stocks or cards.
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-q="Explain the trend graph" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Trend graph</button>
+          <button type="button" data-q="Explain the sector graph" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Sector graph</button>
+          <button type="button" data-q="Explain market breadth" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Breadth</button>
+          <button type="button" data-q="Summarize the market" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Summary</button>
+          <button type="button" data-q="Who is the top gainer" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 hover:opacity-80">Top gainer</button>
+          <button type="button" data-q="Who is the top loser" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 hover:opacity-80">Top loser</button>
+        </div>
+
+        <form id="voiceForm" class="flex items-center gap-1.5">
+          <button id="voiceMicBtn" type="button" class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-sm transition-colors" title="Speak your question">🎤</button>
+          <input id="voiceInput" type="text" placeholder="Ask about a graph or stock..." class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <button type="submit" class="shrink-0 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90">Ask</button>
+        </form>
+        <p id="voiceMicStatus" class="text-[10px] text-slate-500 dark:text-slate-400">Free Web Speech API (best in Chrome/Edge). No API key needed.</p>
+      </div>
+    </div>
+
+    <button id="voiceFab" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-lg transition-all">
+      <span>🎤</span>
+      <span>Ask Voice Guide</span>
+    </button>
+  </div>
+
+  <script>
+    (function setupVoiceGuide() {
+      let hoverVoiceEnabled = false;
+      let lastHoverText = '';
+      let lastHoverTime = 0;
+      const hasSpeechSynth = 'speechSynthesis' in window;
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let recognition = null;
+      let listening = false;
+
+      const panel = document.getElementById('voicePanel');
+      const answerBox = document.getElementById('voiceAnswerBox');
+      const fab = document.getElementById('voiceFab');
+      const closeBtn = document.getElementById('voiceCloseBtn');
+      const stopBtn = document.getElementById('voiceStopBtn');
+      const micBtn = document.getElementById('voiceMicBtn');
+      const micStatus = document.getElementById('voiceMicStatus');
+      const form = document.getElementById('voiceForm');
+      const input = document.getElementById('voiceInput');
+      const hoverToggle = document.getElementById('voiceHoverToggle');
+      const hoverIcon = document.getElementById('voiceHoverIcon');
+      const hoverLabel = document.getElementById('voiceHoverLabel');
+
+      function stopSpeaking() {
+        if (hasSpeechSynth) {
+          try { window.speechSynthesis.cancel(); } catch (_) {}
+        }
+      }
+
+      function speak(text, forceShow = true) {
+        if (forceShow) {
+          answerBox.textContent = text;
+        }
+        if (!hasSpeechSynth) return;
+        stopSpeaking();
+        try {
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-IN';
+          utter.rate = 0.98;
+          window.speechSynthesis.speak(utter);
+        } catch (_) {}
+      }
+
+      function explainTrend() {
+        const hist = state.data.history || [];
+        const isNifty = state.trendIndex === 'nifty';
+        const label = isNifty ? 'NIFTY 50' : 'BSE SENSEX';
+        if (hist.length < 2) return `The ${label} trend chart tracks daily closing prices across available trading days.`;
+        const first = hist[0];
+        const last = hist[hist.length - 1];
+        const fv = isNifty ? first.nifty : first.sensex;
+        const lv = isNifty ? last.nifty : last.sensex;
+        const diff = lv - fv;
+        const pct = fv ? (diff / fv) * 100 : 0;
+        const dir = diff >= 0 ? 'up' : 'down';
+        return `The ${label} line chart shows how the index closed each day from ${first.date} to ${last.date}. Overall it moved ${dir} by ${Math.abs(diff).toFixed(2)} points, or ${Math.abs(pct).toFixed(2)} percent, going from ${fv.toLocaleString('en-IN')} to ${lv.toLocaleString('en-IN')}. When the line slopes down, sellers were stronger; when it slopes up, buyers pushed prices higher.`;
+      }
+
+      function explainSectors() {
+        const secs = state.data.sectors || [];
+        if (!secs.length) return 'No sectoral data is loaded for this date yet.';
+        const sorted = [...secs].sort((a, b) => a.pctChange - b.pctChange);
+        const worst = sorted[0];
+        const best = sorted[sorted.length - 1];
+        const summary = secs.map(s => `${s.name} ${s.pctChange >= 0 ? 'up' : 'down'} ${Math.abs(s.pctChange)}%`).join(', ');
+        return `The horizontal bar chart compares how each industry group performed on ${state.data.asOfDate}. Red bars extending left mean losses, and green bars extending right mean gains. Here: ${summary}. The weakest sector was ${worst.name} at ${worst.pctChange} percent, while ${best.name} held up best at ${best.pctChange} percent.`;
+      }
+
+      function explainBreadth() {
+        const idxs = state.data.indices || [];
+        if (!idxs.length) return 'No market breadth data is available.';
+        const parts = idxs.map(i => {
+          const mood = i.declines > i.advances ? 'mostly negative' : 'mostly positive';
+          return `In ${i.name}, ${i.advances} stocks went up and ${i.declines} went down, which means the mood was ${mood}.`;
+        });
+        return `The breadth bars show the split between advancing stocks in green and declining stocks in red. ${parts.join(' ')}`;
+      }
+
+      function explainSummary() {
+        const idxs = state.data.indices || [];
+        const parts = idxs.map(i => `${i.name} closed at ${Number(i.close).toLocaleString('en-IN')}, ${i.change >= 0 ? 'up' : 'down'} ${Math.abs(i.pctChange).toFixed(2)} percent`).join(', and ');
+        const g0 = (state.data.gainers || [])[0];
+        const l0 = (state.data.losers || [])[0];
+        const movers = g0 && l0 ? ` The top gainer listed is ${g0.name} at plus ${g0.pctChange} percent, and the biggest loser listed is ${l0.name} at ${l0.pctChange} percent.` : '';
+        return `For ${state.data.asOfDate}: ${parts}.${movers}`;
+      }
+
+      function answerQuestion(rawQ) {
+        const q = (rawQ || '').trim().toLowerCase();
+        if (!q) return;
+
+        // Check if asking about a specific stock in gainers/losers
+        const allStocks = [
+          ...(state.data.gainers || []).map(x => ({ ...x, kind: 'gainer' })),
+          ...(state.data.losers || []).map(x => ({ ...x, kind: 'loser' }))
+        ];
+        const matched = allStocks.find(s =>
+          (s.symbol && s.symbol !== '—' && q.includes(s.symbol.toLowerCase())) ||
+          q.includes(s.name.toLowerCase().split(' ')[0]) && s.name.toLowerCase().split(' ')[0].length >= 4
+        );
+
+        let reply = '';
+        if (q.includes('trend') || q.includes('line') || q.includes('closing chart') || q.includes('graph') && q.includes('index')) {
+          reply = explainTrend();
+        } else if (q.includes('sector') || q.includes('bar')) {
+          reply = explainSectors();
+        } else if (q.includes('breadth') || q.includes('advance') || q.includes('decline') || q.includes('went up') || q.includes('went down')) {
+          reply = explainBreadth();
+        } else if (q.includes('top gainer') || q.includes('best stock') || q.includes('biggest gainer') || q.includes('winner')) {
+          const g = (state.data.gainers || [])[0];
+          reply = g ? `The top gainer on this snapshot is ${g.name}, priced at ${g.price} rupees, up ${g.pctChange} percent with volume of ${g.volumeText}.` : 'No gainers data is loaded.';
+        } else if (q.includes('top loser') || q.includes('worst stock') || q.includes('biggest loser') || q.includes('fell most')) {
+          const l = (state.data.losers || [])[0];
+          reply = l ? `The biggest loser on this snapshot is ${l.name}, priced at ${l.price} rupees, down ${Math.abs(l.pctChange)} percent with volume of ${l.volumeText}.` : 'No losers data is loaded.';
+        } else if (q.includes('what is nifty') || q.includes('explain nifty')) {
+          reply = 'NIFTY 50 tracks the 50 largest and most liquid Indian companies listed on the National Stock Exchange. When NIFTY 50 rises, large Indian companies gained value overall that day.';
+        } else if (q.includes('what is sensex') || q.includes('explain sensex')) {
+          reply = 'BSE SENSEX tracks 30 major well-established Indian companies listed on the Bombay Stock Exchange. It is India’s oldest stock market benchmark.';
+        } else if (q.includes('what is volume') || q.includes('explain volume')) {
+          reply = 'Volume is the total number of shares bought and sold during the day. High volume usually means strong market interest behind a price move.';
+        } else if (q.includes('summary') || q.includes('summarize') || q.includes('today') || q.includes('overview') || q.includes('explain')) {
+          reply = `${explainSummary()} ${explainSectors()}`;
+        } else if (matched) {
+          const dir = matched.pctChange >= 0 ? 'up' : 'down';
+          reply = `${matched.name} (${matched.symbol !== '—' ? matched.symbol : 'symbol not listed'}) is at ${matched.price} rupees, ${dir} ${Math.abs(matched.pctChange)} percent, with volume of ${matched.volumeText}. It is on the ${matched.kind}s list for ${state.data.asOfDate}.`;
+        } else if (q.includes('dark')) {
+          applyTheme(true);
+          reply = 'Switched to dark mode.';
+        } else if (q.includes('light')) {
+          applyTheme(false);
+          reply = 'Switched to light mode.';
+        } else if (q.includes('mover') || q.includes('loser') || q.includes('gainer')) {
+          setTab('movers');
+          reply = `Opened Top Movers. ${explainSummary()}`;
+        } else {
+          reply = `I can explain the trend graph, sector graph, market breadth, market summary, any stock in the Top Movers table, or terms like Nifty 50, Sensex, and volume. For example, try asking: "Explain the trend graph" or "Which sector fell the most?".`;
+        }
+
+        panel.classList.remove('hidden');
+        speak(reply, true);
+      }
+
+      // Open / close / stop
+      fab.addEventListener('click', () => {
+        panel.classList.toggle('hidden');
+      });
+      closeBtn.addEventListener('click', () => {
+        panel.classList.add('hidden');
+        stopSpeaking();
+      });
+      stopBtn.addEventListener('click', stopSpeaking);
+
+      // Header Voice Guide hover toggle
+      hoverToggle.addEventListener('click', () => {
+        hoverVoiceEnabled = !hoverVoiceEnabled;
+        hoverToggle.setAttribute('aria-pressed', String(hoverVoiceEnabled));
+        hoverIcon.textContent = hoverVoiceEnabled ? '🔊' : '🔇';
+        hoverLabel.textContent = hoverVoiceEnabled ? 'Voice On' : 'Voice Guide';
+        hoverToggle.className = hoverVoiceEnabled
+          ? 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white border border-blue-600 hover:bg-blue-700 transition-colors'
+          : 'inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors';
+        if (hoverVoiceEnabled) {
+          speak('Voice Guide is on. Hover over any graph, card, or stock row to hear an explanation.', false);
+          showToast('Voice Guide turned on');
+        } else {
+          stopSpeaking();
+          showToast('Voice Guide turned off');
+        }
+      });
+
+      // Explain buttons next to charts
+      document.querySelectorAll('.explain-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          panel.classList.remove('hidden');
+          if (btn.dataset.explain === 'trend') speak(explainTrend());
+          else if (btn.dataset.explain === 'sectors') speak(explainSectors());
+          else if (btn.dataset.explain === 'breadth') speak(explainBreadth());
+        });
+      });
+
+      // Quick question chips
+      document.querySelectorAll('.voice-chip').forEach(chip => {
+        chip.addEventListener('click', () => answerQuestion(chip.dataset.q));
+      });
+
+      // Text form
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const val = input.value.trim();
+        if (!val) return;
+        answerQuestion(val);
+        input.value = '';
+      });
+
+      // Mic recognition
+      micBtn.addEventListener('click', () => {
+        if (!SpeechRec) {
+          micStatus.textContent = 'Voice input needs Chrome or Edge. You can still type questions above.';
+          return;
+        }
+        if (listening && recognition) {
+          recognition.stop();
+          return;
+        }
+        recognition = new SpeechRec();
+        recognition.lang = 'en-IN';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        listening = true;
+        micBtn.classList.add('animate-pulse', 'bg-rose-600');
+        micStatus.textContent = 'Listening... speak your question now.';
+        stopSpeaking();
+
+        recognition.onresult = event => {
+          const transcript = event.results[0][0].transcript;
+          input.value = transcript;
+          answerQuestion(transcript);
+        };
+        recognition.onerror = () => {
+          micStatus.textContent = 'Could not hear audio. Check mic permission or type your question.';
+        };
+        recognition.onend = () => {
+          listening = false;
+          micBtn.classList.remove('animate-pulse', 'bg-rose-600');
+          micStatus.textContent = 'Free Web Speech API (best in Chrome/Edge). No API key needed.';
+        };
+        try { recognition.start(); } catch (_) {
+          listening = false;
+          micBtn.classList.remove('animate-pulse', 'bg-rose-600');
+        }
+      });
+
+      // Hover-to-explain when Voice Guide is toggled ON
+      function speakHover(text) {
+        if (!hoverVoiceEnabled) return;
+        const now = Date.now();
+        if (text === lastHoverText && now - lastHoverTime < 4000) return;
+        lastHoverText = text;
+        lastHoverTime = now;
+        speak(text, false);
+      }
+
+      document.getElementById('trendChart').addEventListener('mouseenter', () => speakHover(explainTrend()));
+      document.getElementById('sectorChart').addEventListener('mouseenter', () => speakHover(explainSectors()));
+      document.getElementById('breadthGrid').addEventListener('mouseenter', () => speakHover(explainBreadth()));
+      document.getElementById('moversBody').addEventListener('mouseover', e => {
+        if (!hoverVoiceEnabled) return;
+        const row = e.target.closest('tr');
+        if (!row) return;
+        const cells = row.querySelectorAll('td');
+        if (cells.length >= 7) {
+          speakHover(`${cells[1].textContent.trim()}, ${cells[3].textContent.trim()}, price ${cells[4].textContent.trim()} rupees, change ${cells[5].textContent.trim()}, volume ${cells[6].textContent.trim()}.`);
+        }
+      });
     })();
   </script>
 </body>
