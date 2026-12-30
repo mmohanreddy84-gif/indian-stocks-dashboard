@@ -1,5 +1,5 @@
 {
-  "lastBuilt": "2026-12-30T09:39:43Z",
+  "lastBuilt": "2026-12-30T09:51:18Z",
   "daysTracked": 3,
   "firstDate": "2026-12-24",
   "latestDate": "2026-12-29",
@@ -350,22 +350,32 @@
   "sectorSummary": [
     {
       "name": "Nifty Auto",
-      "avgPctChange": -1.5,
+      "avgPctChange": -1.03,
       "daysSeen": 3
     },
     {
+      "name": "Nifty Bank",
+      "avgPctChange": -0.86,
+      "daysSeen": 1
+    },
+    {
       "name": "Nifty FMCG",
-      "avgPctChange": -2.1,
+      "avgPctChange": -1.52,
       "daysSeen": 3
     },
     {
       "name": "Nifty IT",
-      "avgPctChange": -2.5,
+      "avgPctChange": -1.79,
       "daysSeen": 3
     },
     {
+      "name": "Nifty Pharma",
+      "avgPctChange": 0.54,
+      "daysSeen": 1
+    },
+    {
       "name": "Nifty Realty",
-      "avgPctChange": -1.9,
+      "avgPctChange": -1.55,
       "daysSeen": 3
     }
   ],
@@ -397,6 +407,41 @@
       "niftyPct": -0.96,
       "sensex": 82179.2,
       "sensexPct": -0.95
+    },
+    {
+      "date": "16 Dec",
+      "nifty": 25666.7,
+      "niftyPct": -0.9,
+      "sensex": 83537.32,
+      "sensexPct": -1.09
+    },
+    {
+      "date": "17 Dec",
+      "nifty": 25660.25,
+      "niftyPct": -0.03,
+      "sensex": 83586.55,
+      "sensexPct": 0.06
+    },
+    {
+      "date": "18 Dec",
+      "nifty": 25728.55,
+      "niftyPct": 0.27,
+      "sensex": 83654.4,
+      "sensexPct": 0.08
+    },
+    {
+      "date": "28 Dec",
+      "nifty": 25390.65,
+      "niftyPct": 0.44,
+      "sensex": 82519.08,
+      "sensexPct": 0.41
+    },
+    {
+      "date": "29 Dec",
+      "nifty": 25274.85,
+      "niftyPct": -0.46,
+      "sensex": 82181.98,
+      "sensexPct": -0.41
     }
   ],
   "allTrackedStocks": [

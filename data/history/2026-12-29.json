@@ -1,6 +1,6 @@
 {
   "asOfDate": "2026-12-29",
-  "lastUpdated": "2026-12-29 (Official NSE CM-UDiFF Bhavcopy)",
+  "lastUpdated": "2026-12-29 (Official NSE Bhavcopy + Daily Indices)",
   "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
   "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-29, min vol 50,000)",
   "marketStatus": "EOD Updated (2026-12-29)",
@@ -9,12 +9,12 @@
       "id": "NIFTY_50",
       "name": "NIFTY 50",
       "exchange": "NSE",
-      "close": 25280.4,
-      "change": -245.6,
-      "pctChange": -0.96,
-      "prevClose": 25526.0,
-      "dayLow": 25253.0,
-      "dayHigh": 25496.25,
+      "close": 25274.85,
+      "change": -115.8,
+      "pctChange": -0.46,
+      "prevClose": 25390.65,
+      "dayLow": 25141.8,
+      "dayHigh": 25428.95,
       "advances": 8,
       "declines": 42
     },
@@ -22,12 +22,12 @@
       "id": "SENSEX",
       "name": "BSE SENSEX",
       "exchange": "BSE",
-      "close": 82179.2,
-      "change": -786.13,
-      "pctChange": -0.95,
-      "prevClose": 82965.33,
-      "dayLow": 82102.55,
-      "dayHigh": 82998.66,
+      "close": 82181.98,
+      "change": -337.1,
+      "pctChange": -0.41,
+      "prevClose": 82519.08,
+      "dayLow": 81795.52,
+      "dayHigh": 82747.95,
       "advances": 6,
       "declines": 24
     }
@@ -35,32 +35,61 @@
   "broaderIndices": [
     {
       "name": "Nifty MidCap 100",
-      "pctChange": -0.94
+      "pctChange": -0.22
     },
     {
       "name": "Nifty SmallCap 100",
-      "pctChange": -0.45
+      "pctChange": -0.14
     }
   ],
   "sectors": [
     {
       "name": "Nifty IT",
-      "pctChange": -2.5
+      "pctChange": -0.37
     },
     {
       "name": "Nifty FMCG",
-      "pctChange": -2.1
+      "pctChange": -0.35
     },
     {
       "name": "Nifty Realty",
-      "pctChange": -1.9
+      "pctChange": -0.86
     },
     {
       "name": "Nifty Auto",
-      "pctChange": -1.5
+      "pctChange": -0.1
+    },
+    {
+      "name": "Nifty Bank",
+      "pctChange": -0.86
+    },
+    {
+      "name": "Nifty Pharma",
+      "pctChange": 0.54
     }
   ],
   "history": [
+    {
+      "date": "16 Dec",
+      "nifty": 25666.7,
+      "niftyPct": -0.9,
+      "sensex": 83537.32,
+      "sensexPct": -1.09
+    },
+    {
+      "date": "17 Dec",
+      "nifty": 25660.25,
+      "niftyPct": -0.03,
+      "sensex": 83586.55,
+      "sensexPct": 0.06
+    },
+    {
+      "date": "18 Dec",
+      "nifty": 25728.55,
+      "niftyPct": 0.27,
+      "sensex": 83654.4,
+      "sensexPct": 0.08
+    },
     {
       "date": "21 Dec",
       "nifty": 25562.55,
@@ -88,6 +117,20 @@
       "niftyPct": -0.96,
       "sensex": 82179.2,
       "sensexPct": -0.95
+    },
+    {
+      "date": "28 Dec",
+      "nifty": 25390.65,
+      "niftyPct": 0.44,
+      "sensex": 82519.08,
+      "sensexPct": 0.41
+    },
+    {
+      "date": "29 Dec",
+      "nifty": 25274.85,
+      "niftyPct": -0.46,
+      "sensex": 82181.98,
+      "sensexPct": -0.41
     }
   ],
   "gainers": [
@@ -283,5 +326,6 @@
   "nseMarketBreadth": {
     "advances": 572,
     "declines": 1005
-  }
+  },
+  "indicesAsOfDate": "2026-12-29"
 }
