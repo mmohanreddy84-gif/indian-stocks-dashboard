@@ -1,0 +1,338 @@
+{
+  "asOfDate": "2026-12-31",
+  "lastUpdated": "2026-12-31 (Official NSE Bhavcopy + Daily Indices)",
+  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-31, min vol 50,000)",
+  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2026-12-31, min vol 50,000)",
+  "marketStatus": "EOD Updated (2026-12-31)",
+  "indices": [
+    {
+      "id": "NIFTY_50",
+      "name": "NIFTY 50",
+      "exchange": "NSE",
+      "close": 25309.9,
+      "change": 231.25,
+      "pctChange": 0.92,
+      "prevClose": 25078.65,
+      "dayLow": 25045.1,
+      "dayHigh": 25309.9,
+      "advances": 8,
+      "declines": 42
+    },
+    {
+      "id": "SENSEX",
+      "name": "BSE SENSEX",
+      "exchange": "BSE",
+      "close": 82115.24,
+      "change": 568.82,
+      "pctChange": 0.7,
+      "prevClose": 81546.42,
+      "dayLow": 81465.63,
+      "dayHigh": 82263.3,
+      "advances": 6,
+      "declines": 24
+    }
+  ],
+  "broaderIndices": [
+    {
+      "name": "Nifty MidCap 100",
+      "pctChange": 0.75
+    },
+    {
+      "name": "Nifty SmallCap 100",
+      "pctChange": 0.33
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Nifty IT",
+      "pctChange": 1.09
+    },
+    {
+      "name": "Nifty FMCG",
+      "pctChange": 1.12
+    },
+    {
+      "name": "Nifty Realty",
+      "pctChange": 1.98
+    },
+    {
+      "name": "Nifty Auto",
+      "pctChange": 1.46
+    },
+    {
+      "name": "Nifty Bank",
+      "pctChange": 0.49
+    },
+    {
+      "name": "Nifty Pharma",
+      "pctChange": -1.05
+    }
+  ],
+  "history": [
+    {
+      "date": "17 Dec",
+      "nifty": 25660.25,
+      "niftyPct": -0.03,
+      "sensex": 83586.55,
+      "sensexPct": 0.06
+    },
+    {
+      "date": "18 Dec",
+      "nifty": 25728.55,
+      "niftyPct": 0.27,
+      "sensex": 83654.4,
+      "sensexPct": 0.08
+    },
+    {
+      "date": "21 Dec",
+      "nifty": 25562.55,
+      "niftyPct": -0.65,
+      "sensex": 83277.82,
+      "sensexPct": -0.45
+    },
+    {
+      "date": "22 Dec",
+      "nifty": 25465.2,
+      "niftyPct": -0.38,
+      "sensex": 82831.56,
+      "sensexPct": -0.54
+    },
+    {
+      "date": "23 Dec",
+      "nifty": 25526.0,
+      "niftyPct": 0.24,
+      "sensex": 82965.33,
+      "sensexPct": 0.16
+    },
+    {
+      "date": "24 Dec",
+      "nifty": 25280.4,
+      "niftyPct": -0.96,
+      "sensex": 82179.2,
+      "sensexPct": -0.95
+    },
+    {
+      "date": "28 Dec",
+      "nifty": 25390.65,
+      "niftyPct": 0.44,
+      "sensex": 82519.08,
+      "sensexPct": 0.41
+    },
+    {
+      "date": "29 Dec",
+      "nifty": 25274.85,
+      "niftyPct": -0.46,
+      "sensex": 82181.98,
+      "sensexPct": -0.41
+    },
+    {
+      "date": "30 Dec",
+      "nifty": 25078.65,
+      "niftyPct": -0.78,
+      "sensex": 81546.42,
+      "sensexPct": -0.77
+    },
+    {
+      "date": "31 Dec",
+      "nifty": 25309.9,
+      "niftyPct": 0.92,
+      "sensex": 82115.24,
+      "sensexPct": 0.7
+    }
+  ],
+  "gainers": [
+    {
+      "symbol": "DNAMEDIA",
+      "name": "DILIGENT MEDIA CORP LTD.",
+      "exchange": "NSE",
+      "price": 2.06,
+      "pctChange": 19.77,
+      "volumeText": "378,052",
+      "volumeNum": 378052
+    },
+    {
+      "symbol": "NELCAST",
+      "name": "NELCAST LIMITED",
+      "exchange": "NSE",
+      "price": 214.36,
+      "pctChange": 18.81,
+      "volumeText": "13,750,243",
+      "volumeNum": 13750243
+    },
+    {
+      "symbol": "JSLL",
+      "name": "JEENA SIKHO LIFECARE LTD",
+      "exchange": "NSE",
+      "price": 261.75,
+      "pctChange": 18.22,
+      "volumeText": "38,610,798",
+      "volumeNum": 38610798
+    },
+    {
+      "symbol": "BHARATWIRE",
+      "name": "BHARAT WIRE ROPES LTD.",
+      "exchange": "NSE",
+      "price": 138.63,
+      "pctChange": 16.08,
+      "volumeText": "8,359,146",
+      "volumeNum": 8359146
+    },
+    {
+      "symbol": "DBL",
+      "name": "DILIP BUILDCON LIMITED",
+      "exchange": "NSE",
+      "price": 392.5,
+      "pctChange": 15.54,
+      "volumeText": "16,840,793",
+      "volumeNum": 16840793
+    },
+    {
+      "symbol": "WORTHPERI",
+      "name": "WORTH PERIPHERALS LIMITED",
+      "exchange": "NSE",
+      "price": 141.65,
+      "pctChange": 14.31,
+      "volumeText": "56,206",
+      "volumeNum": 56206
+    },
+    {
+      "symbol": "DOLPHIN",
+      "name": "DOLPHIN OFF ENT (IND) L",
+      "exchange": "NSE",
+      "price": 548.6,
+      "pctChange": 13.2,
+      "volumeText": "2,839,364",
+      "volumeNum": 2839364
+    },
+    {
+      "symbol": "5PAISA",
+      "name": "5PAISA CAPITAL LIMITED",
+      "exchange": "NSE",
+      "price": 322.95,
+      "pctChange": 12.21,
+      "volumeText": "104,240",
+      "volumeNum": 104240
+    },
+    {
+      "symbol": "ACEVECTOR",
+      "name": "ACEVECTOR LIMITED",
+      "exchange": "NSE",
+      "price": 16.64,
+      "pctChange": 12.2,
+      "volumeText": "24,143,032",
+      "volumeNum": 24143032
+    },
+    {
+      "symbol": "UNITEDPOLY",
+      "name": "UNITED POLYFAB GUJ. LTD.",
+      "exchange": "NSE",
+      "price": 57.78,
+      "pctChange": 11.98,
+      "volumeText": "1,182,415",
+      "volumeNum": 1182415
+    }
+  ],
+  "losers": [
+    {
+      "symbol": "CUPID",
+      "name": "CUPID LIMITED",
+      "exchange": "NSE",
+      "price": 198.15,
+      "pctChange": -32.15,
+      "volumeText": "15,492,466",
+      "volumeNum": 15492466
+    },
+    {
+      "symbol": "TFCILTD",
+      "name": "TOURISM FINANCE CORP. OF",
+      "exchange": "NSE",
+      "price": 99.9,
+      "pctChange": -20.0,
+      "volumeText": "20,126,758",
+      "volumeNum": 20126758
+    },
+    {
+      "symbol": "MCLOUD",
+      "name": "MAGELLANIC CLOUD LIMITED",
+      "exchange": "NSE",
+      "price": 15.7,
+      "pctChange": -19.98,
+      "volumeText": "22,838,131",
+      "volumeNum": 22838131
+    },
+    {
+      "symbol": "NAVKARURB",
+      "name": "NAVKAR URBANSTRUCTURE LTD",
+      "exchange": "NSE",
+      "price": 0.59,
+      "pctChange": -14.49,
+      "volumeText": "7,608,526",
+      "volumeNum": 7608526
+    },
+    {
+      "symbol": "IIRM",
+      "name": "IIRM HOLDINGS INDIA LTD",
+      "exchange": "NSE",
+      "price": 100.8,
+      "pctChange": -13.95,
+      "volumeText": "330,966",
+      "volumeNum": 330966
+    },
+    {
+      "symbol": "INFOMEDIA",
+      "name": "INFOMEDIA PRESS LIMITED",
+      "exchange": "NSE",
+      "price": 4.31,
+      "pctChange": -12.04,
+      "volumeText": "129,900",
+      "volumeNum": 129900
+    },
+    {
+      "symbol": "BLBLIMITED",
+      "name": "BLB LIMITED",
+      "exchange": "NSE",
+      "price": 11.27,
+      "pctChange": -11.75,
+      "volumeText": "385,426",
+      "volumeNum": 385426
+    },
+    {
+      "symbol": "AVONMORE",
+      "name": "AVONMORE CAP&MGT SERV LTD",
+      "exchange": "NSE",
+      "price": 6.85,
+      "pctChange": -11.61,
+      "volumeText": "1,019,043",
+      "volumeNum": 1019043
+    },
+    {
+      "symbol": "GCSL",
+      "name": "GRETEX CORPORATE SERVICES",
+      "exchange": "NSE",
+      "price": 455.65,
+      "pctChange": -10.0,
+      "volumeText": "53,653",
+      "volumeNum": 53653
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "name": "BAAZAR STYLE RETAIL LTD",
+      "exchange": "NSE",
+      "price": 459.9,
+      "pctChange": -9.99,
+      "volumeText": "60,536",
+      "volumeNum": 60536
+    }
+  ],
+  "sources": {
+    "nseBhavcopy": "https://www.nseindia.com/all-reports",
+    "bseBhavcopy": "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+    "gainersSource": "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+    "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+  },
+  "nseMarketBreadth": {
+    "advances": 1108,
+    "declines": 483
+  },
+  "indicesAsOfDate": "2026-12-31"
+}
