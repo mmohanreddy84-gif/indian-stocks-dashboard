@@ -1,407 +1,407 @@
 {
-  "lastUpdated": "2026-12-31T18:13:30Z",
+  "lastUpdated": "2027-01-01T18:32:51Z",
   "status": "ok",
   "sourceUrl": "https://www.nseindia.com/report-detail/display-bulk-and-block-deals",
   "items": [
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "AEROPLANE",
-      "name": "Amir Chand Jag Kum (E) L",
-      "client": "SSPL SECURITIES PRIVATE LIMITED",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
+      "client": "PLUTUS WEALTH MANAGEMENT LLP",
       "side": "BUY",
-      "quantity": "1600000",
-      "price": "192.18"
+      "quantity": "293319",
+      "price": "172.41"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "ARROWGREEN",
-      "name": "Arrow Greentech Limited",
-      "client": "QE SECURITIES LLP",
-      "side": "BUY",
-      "quantity": "80421",
-      "price": "700.92"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "ASALCBR",
-      "name": "Asso Alcohols & Brew Ltd",
-      "client": "ALGOCORE TRADING LLP",
-      "side": "BUY",
-      "quantity": "149281",
-      "price": "483.50"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "ASALCBR",
-      "name": "Asso Alcohols & Brew Ltd",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
       "client": "MICROCURVES TRADING PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "236616",
-      "price": "484.25"
+      "quantity": "715096",
+      "price": "171.90"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "ASALCBR",
-      "name": "Asso Alcohols & Brew Ltd",
-      "client": "NK SECURITIES RESEARCH PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "127120",
-      "price": "482.15"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "BMISL",
-      "name": "Bench Mark Infotech Ser L",
-      "client": "GINNI FINANCE PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "150000",
-      "price": "165.10"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "DBL",
-      "name": "Dilip Buildcon Limited",
-      "client": "MICROCURVES TRADING PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "908194",
-      "price": "384.90"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "DHTL",
-      "name": "Docmode Health Tech Ltd",
-      "client": "RAMESH JAIN HUF",
-      "side": "BUY",
-      "quantity": "20800",
-      "price": "18.40"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "FABTECH",
-      "name": "Fabtech Technologies Ltd",
-      "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "232984",
-      "price": "143.11"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IEML",
-      "name": "Indian Emulsifiers Ltd",
-      "client": "NIRAJ UMESH JOSHI",
-      "side": "BUY",
-      "quantity": "354000",
-      "price": "29.20"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IEML",
-      "name": "Indian Emulsifiers Ltd",
-      "client": "DASHRATH DHAKALU GOTARANE",
-      "side": "BUY",
-      "quantity": "258500",
-      "price": "29.15"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "574301",
-      "price": "174.92"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "BLITZQUANT RESEARCH LLP",
-      "side": "BUY",
-      "quantity": "870302",
-      "price": "177.64"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "ALGOCORE TRADING LLP",
-      "side": "BUY",
-      "quantity": "823838",
-      "price": "175.98"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "MICROCURVES TRADING PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "1232501",
-      "price": "176.58"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "QE SECURITIES LLP",
-      "side": "BUY",
-      "quantity": "553424",
-      "price": "175.39"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
-      "client": "J4S FINANCIAL SOLUTIONS LLP",
-      "side": "BUY",
-      "quantity": "665134",
-      "price": "174.62"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
       "client": "MARWADI SHARES AND FINANCE LTD.",
       "side": "BUY",
-      "quantity": "579147",
-      "price": "176.13"
+      "quantity": "294468",
+      "price": "171.81"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "IKIO",
-      "name": "IKIO Technologies Limited",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
+      "client": "J4S FINANCIAL SOLUTIONS LLP",
+      "side": "BUY",
+      "quantity": "568891",
+      "price": "171.30"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
+      "client": "J4S FINANCIAL SOLUTIONS LLP",
+      "side": "BUY",
+      "quantity": "317303",
+      "price": "170.92"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
       "client": "NK SECURITIES RESEARCH PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "653103",
-      "price": "176.09"
+      "quantity": "412727",
+      "price": "171.52"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "JSLL",
-      "name": "Jeena Sikho Lifecare Ltd",
-      "client": "IMC INDIA SECURITIES PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "682041",
-      "price": "250.55"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "JSLL",
-      "name": "Jeena Sikho Lifecare Ltd",
-      "client": "QE SECURITIES LLP",
-      "side": "BUY",
-      "quantity": "1110605",
-      "price": "249.02"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "JSLL",
-      "name": "Jeena Sikho Lifecare Ltd",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
       "client": "ALGOCORE TRADING LLP",
       "side": "BUY",
-      "quantity": "1082074",
-      "price": "249.37"
+      "quantity": "511449",
+      "price": "172.90"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "JSLL",
-      "name": "Jeena Sikho Lifecare Ltd",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
+      "client": "QE SECURITIES LLP",
+      "side": "BUY",
+      "quantity": "233728",
+      "price": "171.88"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "ADROITIND",
+      "name": "Adroit Industries (I) Ltd",
+      "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "392445",
+      "price": "171.87"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "AONESTEELS",
+      "name": "A-One Steels India Ltd",
+      "client": "HDFC MUTUAL FUND",
+      "side": "BUY",
+      "quantity": "1000000",
+      "price": "322.45"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "AONESTEELS",
+      "name": "A-One Steels India Ltd",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "640863",
+      "price": "323.12"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJAJHCARE",
+      "name": "Bajaj Healthcare Limited",
       "client": "HRTI PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "826175",
-      "price": "248.50"
+      "quantity": "197341",
+      "price": "509.34"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "MICROCURVES TRADING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "2819993",
+      "price": "140.97"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1435506",
+      "price": "140.88"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "PLUTUS WEALTH MANAGEMENT LLP",
+      "side": "BUY",
+      "quantity": "2767174",
+      "price": "141.42"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "PLUSWEALTH CAPITAL MANAGEMENT LLP",
+      "side": "BUY",
+      "quantity": "891149",
+      "price": "141.09"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "MARWADI SHARES AND FINANCE LTD.",
+      "side": "BUY",
+      "quantity": "790739",
+      "price": "140.45"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "ELIXIR WEALTH MANAGEMENT PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "677932",
+      "price": "139.92"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "J4S FINANCIAL SOLUTIONS LLP",
+      "side": "BUY",
+      "quantity": "1319311",
+      "price": "140.18"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "CLT RESEARCH TECH PRIVATE LTD",
+      "side": "BUY",
+      "quantity": "756508",
+      "price": "141.01"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "J4S FINANCIAL SOLUTIONS LLP",
+      "side": "BUY",
+      "quantity": "676108",
+      "price": "140.50"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "NK SECURITIES RESEARCH PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "1229287",
+      "price": "140.49"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "ALGOCORE TRADING LLP",
+      "side": "BUY",
+      "quantity": "2117225",
+      "price": "140.78"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BAJEL",
+      "name": "Bajel Projects Limited",
+      "client": "QE SECURITIES LLP",
+      "side": "BUY",
+      "quantity": "1766430",
+      "price": "140.90"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BLUESTONE",
+      "name": "BlueStone Jewel Lfstl Ltd",
+      "client": "FRANKLIN TEMPLETON MUTUAL FUND",
+      "side": "BUY",
+      "quantity": "1300000",
+      "price": "760.00"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "BLUESTONE",
+      "name": "BlueStone Jewel Lfstl Ltd",
+      "client": "FRANKLIN TEMPLETON MUTUAL FUND",
+      "side": "BUY",
+      "quantity": "921053",
+      "price": "760.00"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "CUPID",
+      "name": "Cupid Limited",
+      "client": "IRAGE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "7955268",
+      "price": "212.67"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "CUPID",
+      "name": "Cupid Limited",
+      "client": "JUMP TRADING FINANCIAL INDIA PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "11485267",
+      "price": "212.01"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "CUPID",
+      "name": "Cupid Limited",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "7567208",
+      "price": "219.83"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "FISCHER",
+      "name": "Fischer Medical Venture L",
+      "client": "MANSI SHARE AND STOCK BROKING PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "3506863",
+      "price": "21.48"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
+      "symbol": "HUBTOWN",
+      "name": "Ackruti City Limited",
+      "client": "NEO APEX SHARE BROKING SERVICES LLP",
+      "side": "BUY",
+      "quantity": "967615",
+      "price": "115.67"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
       "symbol": "JSLL",
       "name": "Jeena Sikho Lifecare Ltd",
       "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "840288",
-      "price": "251.57"
+      "quantity": "785552",
+      "price": "287.01"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
+      "date": "01-JAN-2027",
+      "symbol": "JSLL",
+      "name": "Jeena Sikho Lifecare Ltd",
+      "client": "PLUTUS WEALTH MANAGEMENT LLP",
+      "side": "BUY",
+      "quantity": "871297",
+      "price": "285.25"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
       "symbol": "JSLL",
       "name": "Jeena Sikho Lifecare Ltd",
       "client": "MICROCURVES TRADING PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "2526230",
-      "price": "250.32"
+      "quantity": "2543876",
+      "price": "288.28"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
+      "date": "01-JAN-2027",
+      "symbol": "JSLL",
+      "name": "Jeena Sikho Lifecare Ltd",
+      "client": "HRTI PRIVATE LIMITED",
+      "side": "BUY",
+      "quantity": "709884",
+      "price": "285.25"
+    },
+    {
+      "type": "Bulk",
+      "date": "01-JAN-2027",
       "symbol": "JSLL",
       "name": "Jeena Sikho Lifecare Ltd",
       "client": "NK SECURITIES RESEARCH PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "793199",
-      "price": "249.13"
+      "quantity": "757492",
+      "price": "285.43"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "KLBRENG-B",
-      "name": "Kilburn Engineering Ltd.",
-      "client": "CARNELIAN MUTUAL FUND",
+      "date": "01-JAN-2027",
+      "symbol": "JSLL",
+      "name": "Jeena Sikho Lifecare Ltd",
+      "client": "ALGOCORE TRADING LLP",
       "side": "BUY",
-      "quantity": "484409",
-      "price": "407.52"
+      "quantity": "1012310",
+      "price": "286.07"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "KLBRENG-B",
-      "name": "Kilburn Engineering Ltd.",
-      "client": "CARNELIAN ASSET MANAGEMENT & ADVISORS PRIVATE LIMITED A/C CARNELIAN BESPOKE PORTFOLIO",
-      "side": "BUY",
-      "quantity": "1542999",
-      "price": "401.67"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "LEXUS",
-      "name": "Lexus Granito (India) Ltd",
-      "client": "TIRTH GEMS",
-      "side": "BUY",
-      "quantity": "350000",
-      "price": "6.44"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "MANILAM",
-      "name": "Manilam Industries Ind L",
-      "client": "AK STOCK HOLDING",
-      "side": "BUY",
-      "quantity": "120000",
-      "price": "30.90"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "NECCLTD",
-      "name": "North East Carry Corp Ltd",
-      "client": "RATHOD MANOJ CHHAGANLAL HUF",
-      "side": "BUY",
-      "quantity": "397319",
-      "price": "21.28"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "NECCLTD",
-      "name": "North East Carry Corp Ltd",
-      "client": "PRAJAL BHANDARI",
-      "side": "BUY",
-      "quantity": "226793",
-      "price": "20.75"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "NELCAST",
-      "name": "Nelcast Limited",
+      "date": "01-JAN-2027",
+      "symbol": "JSLL",
+      "name": "Jeena Sikho Lifecare Ltd",
       "client": "QE SECURITIES LLP",
       "side": "BUY",
-      "quantity": "467704",
-      "price": "207.32"
+      "quantity": "1843446",
+      "price": "286.24"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "NELCAST",
-      "name": "Nelcast Limited",
-      "client": "HRTI PRIVATE LIMITED",
+      "date": "01-JAN-2027",
+      "symbol": "JYOTIRES",
+      "name": "Jyoti Resins & Adhesive L",
+      "client": "ASHUTOSH  TAPARIA",
       "side": "BUY",
-      "quantity": "520404",
-      "price": "204.96"
+      "quantity": "64315",
+      "price": "885.78"
     },
     {
       "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "NELCAST",
-      "name": "Nelcast Limited",
+      "date": "01-JAN-2027",
+      "symbol": "KALAMANDIR",
+      "name": "Sai Silks (Kalamandir) L",
       "client": "JUNOMONETA FINSOL PRIVATE LIMITED",
       "side": "BUY",
-      "quantity": "441233",
-      "price": "205.87"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "PRAKASH",
-      "name": "Prakash Industries Ltd.",
-      "client": "JINDAL INDIA POWER LIMITED",
-      "side": "BUY",
-      "quantity": "920303",
-      "price": "90.21"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "SBC",
-      "name": "SBC Exports Limited",
-      "client": "HRTI PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "2665854",
-      "price": "61.90"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "SHALPAINTS",
-      "name": "Shalimar Paints Ltd",
-      "client": "SEJALBEN RAKESHKUMAR RATHOD",
-      "side": "BUY",
-      "quantity": "880000",
-      "price": "115.61"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "SHALPAINTS",
-      "name": "Shalimar Paints Ltd",
-      "client": "HRTI PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "925060",
-      "price": "110.96"
-    },
-    {
-      "type": "Bulk",
-      "date": "31-DEC-2026",
-      "symbol": "SHALPAINTS",
-      "name": "Shalimar Paints Ltd",
-      "client": "FIELDKRAFT TRADING PRIVATE LIMITED",
-      "side": "BUY",
-      "quantity": "850000",
-      "price": "110.17"
+      "quantity": "966181",
+      "price": "97.99"
     }
   ]
 }

@@ -1,0 +1,338 @@
+{
+  "asOfDate": "2027-01-01",
+  "lastUpdated": "2027-01-01 (Official NSE Bhavcopy + Daily Indices)",
+  "gainersSnapshotNote": "Official NSE EQ Bhavcopy (2027-01-01, min vol 50,000)",
+  "losersSnapshotNote": "Official NSE EQ Bhavcopy (2027-01-01, min vol 50,000)",
+  "marketStatus": "EOD Updated (2027-01-01)",
+  "indices": [
+    {
+      "id": "NIFTY_50",
+      "name": "NIFTY 50",
+      "exchange": "NSE",
+      "close": 25275.5,
+      "change": -34.4,
+      "pctChange": -0.14,
+      "prevClose": 25309.9,
+      "dayLow": 25138.8,
+      "dayHigh": 25339.95,
+      "advances": 8,
+      "declines": 42
+    },
+    {
+      "id": "SENSEX",
+      "name": "BSE SENSEX",
+      "exchange": "BSE",
+      "close": 82249.19,
+      "change": 702.77,
+      "pctChange": 0.86,
+      "prevClose": 81546.42,
+      "dayLow": 81465.63,
+      "dayHigh": 82263.3,
+      "advances": 6,
+      "declines": 24
+    }
+  ],
+  "broaderIndices": [
+    {
+      "name": "Nifty MidCap 100",
+      "pctChange": -0.12
+    },
+    {
+      "name": "Nifty SmallCap 100",
+      "pctChange": 0.07
+    }
+  ],
+  "sectors": [
+    {
+      "name": "Nifty IT",
+      "pctChange": -0.65
+    },
+    {
+      "name": "Nifty FMCG",
+      "pctChange": 0.4
+    },
+    {
+      "name": "Nifty Realty",
+      "pctChange": -0.97
+    },
+    {
+      "name": "Nifty Auto",
+      "pctChange": 0.51
+    },
+    {
+      "name": "Nifty Bank",
+      "pctChange": -0.19
+    },
+    {
+      "name": "Nifty Pharma",
+      "pctChange": -0.25
+    }
+  ],
+  "history": [
+    {
+      "date": "17 Dec",
+      "nifty": 25660.25,
+      "niftyPct": -0.03,
+      "sensex": 83586.55,
+      "sensexPct": 0.06
+    },
+    {
+      "date": "18 Dec",
+      "nifty": 25728.55,
+      "niftyPct": 0.27,
+      "sensex": 83654.4,
+      "sensexPct": 0.08
+    },
+    {
+      "date": "21 Dec",
+      "nifty": 25562.55,
+      "niftyPct": -0.65,
+      "sensex": 83277.82,
+      "sensexPct": -0.45
+    },
+    {
+      "date": "22 Dec",
+      "nifty": 25465.2,
+      "niftyPct": -0.38,
+      "sensex": 82831.56,
+      "sensexPct": -0.54
+    },
+    {
+      "date": "23 Dec",
+      "nifty": 25526.0,
+      "niftyPct": 0.24,
+      "sensex": 82965.33,
+      "sensexPct": 0.16
+    },
+    {
+      "date": "24 Dec",
+      "nifty": 25280.4,
+      "niftyPct": -0.96,
+      "sensex": 82179.2,
+      "sensexPct": -0.95
+    },
+    {
+      "date": "28 Dec",
+      "nifty": 25390.65,
+      "niftyPct": 0.44,
+      "sensex": 82519.08,
+      "sensexPct": 0.41
+    },
+    {
+      "date": "29 Dec",
+      "nifty": 25274.85,
+      "niftyPct": -0.46,
+      "sensex": 82181.98,
+      "sensexPct": -0.41
+    },
+    {
+      "date": "30 Dec",
+      "nifty": 25078.65,
+      "niftyPct": -0.78,
+      "sensex": 81546.42,
+      "sensexPct": -0.77
+    },
+    {
+      "date": "31 Dec",
+      "nifty": 25309.9,
+      "niftyPct": 0.92,
+      "sensex": 82249.19,
+      "sensexPct": 0.86
+    }
+  ],
+  "gainers": [
+    {
+      "symbol": "UEL",
+      "name": "UJAAS ENERGY LIMITED",
+      "exchange": "NSE",
+      "price": 179.07,
+      "pctChange": 20.0,
+      "volumeText": "132,420",
+      "volumeNum": 132420
+    },
+    {
+      "symbol": "SHYAMCENT",
+      "name": "SHYAM CENTURY FERROUS LTD",
+      "exchange": "NSE",
+      "price": 5.35,
+      "pctChange": 19.96,
+      "volumeText": "237,019",
+      "volumeNum": 237019
+    },
+    {
+      "symbol": "FISCHER",
+      "name": "FISCHER MEDICAL VENTURE L",
+      "exchange": "NSE",
+      "price": 22.44,
+      "pctChange": 19.87,
+      "volumeText": "54,290,622",
+      "volumeNum": 54290622
+    },
+    {
+      "symbol": "HIRECT",
+      "name": "HIRECT LIMITED",
+      "exchange": "NSE",
+      "price": 656.65,
+      "pctChange": 19.36,
+      "volumeText": "5,491,149",
+      "volumeNum": 5491149
+    },
+    {
+      "symbol": "UJINPHARMA",
+      "name": "UJIN PHARMA LIMITED",
+      "exchange": "NSE",
+      "price": 220.0,
+      "pctChange": 15.52,
+      "volumeText": "86,408,839",
+      "volumeNum": 86408839
+    },
+    {
+      "symbol": "KALAMANDIR",
+      "name": "SAI SILKS (KALAMANDIR) L",
+      "exchange": "NSE",
+      "price": 100.03,
+      "pctChange": 15.27,
+      "volumeText": "39,983,096",
+      "volumeNum": 39983096
+    },
+    {
+      "symbol": "JPOLYINVST",
+      "name": "JIND POL INV & FIN CO LTD",
+      "exchange": "NSE",
+      "price": 1202.1,
+      "pctChange": 14.37,
+      "volumeText": "68,803",
+      "volumeNum": 68803
+    },
+    {
+      "symbol": "ADROITIND",
+      "name": "ADROIT INDUSTRIES (I) LTD",
+      "exchange": "NSE",
+      "price": 172.44,
+      "pctChange": 12.89,
+      "volumeText": "13,327,689",
+      "volumeNum": 13327689
+    },
+    {
+      "symbol": "ASTEC",
+      "name": "ASTEC LIFESCIENCES LTD",
+      "exchange": "NSE",
+      "price": 489.0,
+      "pctChange": 12.57,
+      "volumeText": "323,703",
+      "volumeNum": 323703
+    },
+    {
+      "symbol": "GNA",
+      "name": "GNA AXLES LIMITED",
+      "exchange": "NSE",
+      "price": 539.85,
+      "pctChange": 11.94,
+      "volumeText": "3,110,288",
+      "volumeNum": 3110288
+    }
+  ],
+  "losers": [
+    {
+      "symbol": "AONESTEELS",
+      "name": "A-ONE STEELS INDIA LTD",
+      "exchange": "NSE",
+      "price": 322.45,
+      "pctChange": -20.0,
+      "volumeText": "3,701,009",
+      "volumeNum": 3701009
+    },
+    {
+      "symbol": "SBC",
+      "name": "SBC EXPORTS LIMITED",
+      "exchange": "NSE",
+      "price": 47.06,
+      "pctChange": -19.99,
+      "volumeText": "12,634,286",
+      "volumeNum": 12634286
+    },
+    {
+      "symbol": "TECHNOCRAF",
+      "name": "TECHNOCRAFT VENTURES LTD",
+      "exchange": "NSE",
+      "price": 336.8,
+      "pctChange": -19.99,
+      "volumeText": "1,051,212",
+      "volumeNum": 1051212
+    },
+    {
+      "symbol": "MKEXIM",
+      "name": "M K EXIM (INDIA) LTD.",
+      "exchange": "NSE",
+      "price": 34.61,
+      "pctChange": -13.86,
+      "volumeText": "320,952",
+      "volumeNum": 320952
+    },
+    {
+      "symbol": "BLSPOLY",
+      "name": "BLS POLYMERS LIMITED",
+      "exchange": "NSE",
+      "price": 202.37,
+      "pctChange": -10.0,
+      "volumeText": "1,472,135",
+      "volumeNum": 1472135
+    },
+    {
+      "symbol": "TFCILTD",
+      "name": "TOURISM FINANCE CORP. OF",
+      "exchange": "NSE",
+      "price": 89.91,
+      "pctChange": -10.0,
+      "volumeText": "2,689,826",
+      "volumeNum": 2689826
+    },
+    {
+      "symbol": "SHALPAINTS",
+      "name": "SHALIM PAINTS LTD",
+      "exchange": "NSE",
+      "price": 103.75,
+      "pctChange": -9.99,
+      "volumeText": "7,910,003",
+      "volumeNum": 7910003
+    },
+    {
+      "symbol": "TIJARIA",
+      "name": "TIJARIA POLYPIPES LTD",
+      "exchange": "NSE",
+      "price": 5.57,
+      "pctChange": -9.87,
+      "volumeText": "61,829",
+      "volumeNum": 61829
+    },
+    {
+      "symbol": "BMWVENTLTD",
+      "name": "BMW VENTURES LIMITED",
+      "exchange": "NSE",
+      "price": 58.01,
+      "pctChange": -8.98,
+      "volumeText": "387,284",
+      "volumeNum": 387284
+    },
+    {
+      "symbol": "DNAMEDIA",
+      "name": "DILIGENT MEDIA CORP LTD.",
+      "exchange": "NSE",
+      "price": 1.9,
+      "pctChange": -7.77,
+      "volumeText": "1,470,995",
+      "volumeNum": 1470995
+    }
+  ],
+  "sources": {
+    "nseBhavcopy": "https://www.nseindia.com/all-reports",
+    "bseBhavcopy": "https://www.bseindia.com/markets/marketinfo/bhavcopy",
+    "gainersSource": "https://www.etmoney.com/stocks/market-data/top-gainers/2",
+    "losersSource": "https://trendlyne.com/stock-screeners/price-based/top-losers/today/index/NIFTY500/nifty-500/"
+  },
+  "nseMarketBreadth": {
+    "advances": 972,
+    "declines": 522
+  },
+  "indicesAsOfDate": "2027-01-01"
+}
