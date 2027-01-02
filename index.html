@@ -1949,11 +1949,24 @@
       <div class="flex items-center justify-between px-4 py-3 bg-slate-900 text-white dark:bg-slate-800">
         <div>
           <p class="text-sm font-semibold">Market Voice Guide</p>
-          <p class="text-[11px] text-slate-300">Free browser assistant · reads your live data</p>
+          <p id="voiceModeSubtitle" class="text-[11px] text-slate-300">Free browser assistant · reads your live data</p>
         </div>
         <div class="flex items-center gap-1.5">
+          <button id="voiceAiToggleBtn" type="button" class="px-2 py-1 rounded-md text-[11px] bg-slate-700 hover:bg-slate-600 transition-colors" title="Connect free AI Worker">⚙️ AI</button>
           <button id="voiceStopBtn" type="button" class="px-2 py-1 rounded-md text-[11px] bg-slate-700 hover:bg-slate-600 transition-colors" title="Stop speaking">Stop</button>
           <button id="voiceCloseBtn" type="button" class="px-2 py-1 rounded-md text-xs hover:bg-slate-700 transition-colors" aria-label="Close voice panel">✕</button>
+        </div>
+      </div>
+
+      <div id="voiceAiSettings" class="hidden px-3 pt-3">
+        <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 space-y-2">
+          <p class="text-[11px] font-medium text-slate-700 dark:text-slate-200">Optional Free AI Worker URL (private in this browser)</p>
+          <div class="flex items-center gap-1.5">
+            <input id="voiceWorkerInput" type="url" placeholder="https://your-worker.workers.dev" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg text-[11px] bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <button id="voiceWorkerSaveBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 text-white hover:bg-blue-700">Save</button>
+            <button id="voiceWorkerClearBtn" type="button" class="px-2 py-1.5 rounded-lg text-[11px] bg-slate-200 dark:bg-slate-800 hover:opacity-80">Clear</button>
+          </div>
+          <p id="voiceWorkerStatus" class="text-[10px] text-slate-500 dark:text-slate-400">Uses Gemini → Groq → OpenRouter free failover, then falls back here.</p>
         </div>
       </div>
 
@@ -2008,6 +2021,51 @@
       const hoverToggle = document.getElementById('voiceHoverToggle');
       const hoverIcon = document.getElementById('voiceHoverIcon');
       const hoverLabel = document.getElementById('voiceHoverLabel');
+      const modeSubtitle = document.getElementById('voiceModeSubtitle');
+      const aiToggleBtn = document.getElementById('voiceAiToggleBtn');
+      const aiSettings = document.getElementById('voiceAiSettings');
+      const workerInput = document.getElementById('voiceWorkerInput');
+      const workerSaveBtn = document.getElementById('voiceWorkerSaveBtn');
+      const workerClearBtn = document.getElementById('voiceWorkerClearBtn');
+      const workerStatus = document.getElementById('voiceWorkerStatus');
+      const WORKER_KEY = 'in_stocks_ai_worker_url';
+
+      function getWorkerUrl() {
+        try { return (localStorage.getItem(WORKER_KEY) || '').trim().replace(/\/$/, ''); } catch (_) { return ''; }
+      }
+      function refreshWorkerUi() {
+        const u = getWorkerUrl();
+        if (workerInput) workerInput.value = u;
+        if (modeSubtitle) modeSubtitle.textContent = u ? 'Free AI failover active · Gemini → Groq → OpenRouter' : 'Free browser assistant · reads your live data';
+        if (workerStatus) workerStatus.textContent = u ? 'Connected locally (never pushed to GitHub).' : 'Uses Gemini → Groq → OpenRouter free failover, then falls back here.';
+      }
+      refreshWorkerUi();
+      if (aiToggleBtn && aiSettings) {
+        aiToggleBtn.addEventListener('click', () => {
+          aiSettings.classList.toggle('hidden');
+          refreshWorkerUi();
+        });
+      }
+      if (workerSaveBtn && workerInput) {
+        workerSaveBtn.addEventListener('click', () => {
+          const val = workerInput.value.trim().replace(/\/$/, '');
+          if (val && !/^https?:\/\//i.test(val)) {
+            showToast('Please paste a full https:// Worker URL');
+            return;
+          }
+          try { localStorage.setItem(WORKER_KEY, val); } catch (_) {}
+          refreshWorkerUi();
+          aiSettings.classList.add('hidden');
+          showToast(val ? 'Free AI Worker connected!' : 'Using built-in Voice Guide');
+        });
+      }
+      if (workerClearBtn) {
+        workerClearBtn.addEventListener('click', () => {
+          try { localStorage.removeItem(WORKER_KEY); } catch (_) {}
+          refreshWorkerUi();
+          showToast('Disconnected Worker; using built-in Voice Guide');
+        });
+      }
 
       function stopSpeaking() {
         if (hasSpeechSynth) {
@@ -2073,9 +2131,42 @@
         return `For ${state.data.asOfDate}: ${parts}.${movers}`;
       }
 
-      function answerQuestion(rawQ) {
+      async function askAiWorker(rawQ) {
+        const baseUrl = getWorkerUrl();
+        if (!baseUrl) return null;
+        try {
+          const r = await fetch(`${baseUrl}/ask`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ question: rawQ })
+          });
+          if (!r.ok) return null;
+          const data = await r.json();
+          if (data && data.answer) return data;
+          return null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      async function answerQuestion(rawQ) {
         const q = (rawQ || '').trim().toLowerCase();
         if (!q) return;
+
+        // Try connected free AI Worker first (Gemini -> Groq -> OpenRouter), fall back silently
+        if (getWorkerUrl() && !q.includes('dark') && !q.includes('light')) {
+          panel.classList.remove('hidden');
+          answerBox.textContent = 'Thinking with your free AI failover...';
+          const ai = await askAiWorker(rawQ);
+          if (ai && ai.answer) {
+            if (modeSubtitle) {
+              modeSubtitle.textContent = `Answered by ${ai.provider || 'AI'}${ai.cached ? ' · cached' : ''} · ${ai.asOfDate || ''}`;
+            }
+            speak(ai.answer, true);
+            return;
+          }
+          if (modeSubtitle) modeSubtitle.textContent = 'AI limits reached · using built-in Voice Guide';
+        }
 
         // Check if asking about a specific stock in gainers/losers
         const allStocks = [
