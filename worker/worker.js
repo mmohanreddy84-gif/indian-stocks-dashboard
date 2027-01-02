@@ -1,21 +1,14 @@
 /**
  * Phase 3: Free Multi-Provider AI Voice Agent Proxy (Cloudflare Worker)
  *
- * Failover chain (100% free tiers, automatic on 429 / quota / timeout / 5xx):
- *   1. Google AI Studio (Gemini)   -> secret: GEMINI_API_KEY
- *   2. Groq                        -> secret: GROQ_API_KEY
- *   3. OpenRouter (:free models)   -> secret: OPENROUTER_API_KEY
+ * Failover chain (100% free tiers, automatic on 429 / 404 / quota / timeout / 5xx):
+ *   1. Google AI Studio (Gemini)   -> secret: GEMINI_API_KEY (gemini-3.5-flash-lite -> gemini-3.1-flash-lite)
+ *   2. Groq                        -> secret: GROQ_API_KEY (auto-picks live model if default returns 404)
+ *   3. OpenRouter                  -> secret: OPENROUTER_API_KEY (evergreen "openrouter/free" router)
  *   (Browser dashboard falls back to its built-in rule-based Voice Guide if all fail.)
- *
- * Optional Environment Variables (Cloudflare Worker -> Settings -> Variables):
- *   ALLOWED_ORIGIN  default: "https://mmohanreddy84-gif.github.io"
- *   DATA_BASE_URL   default: "https://mmohanreddy84-gif.github.io/indian-stocks-dashboard/data"
- *   GEMINI_MODEL    default: "gemini-2.5-flash"
- *   GROQ_MODEL      default: "llama-3.1-8b-instant"
- *   OPENROUTER_MODEL default: "meta-llama/llama-3.1-8b-instruct:free"
  */
 
-const CACHE_TTL_SECONDS = 15 * 60; // 15-minute edge cache to preserve free quotas
+const CACHE_TTL_SECONDS = 15 * 60;
 const REQUEST_TIMEOUT_MS = 12000;
 
 function corsHeaders(env, origin) {
@@ -158,10 +151,13 @@ async function callGemini(apiKey, model, systemPrompt, userPrompt) {
       generationConfig: { temperature: 0.2, maxOutputTokens: 260 },
     }),
   });
-  if (!r.ok) throw new Error(`Gemini HTTP ${r.status}`);
+  if (!r.ok) {
+    const errText = await r.text().catch(() => "");
+    throw new Error(`HTTP ${r.status} (${model}) ${errText.slice(0, 80)}`);
+  }
   const data = await r.json();
   const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-  if (!text) throw new Error("Gemini returned empty response");
+  if (!text) throw new Error("Empty response");
   return text;
 }
 
@@ -183,11 +179,41 @@ async function callOpenAICompat(url, apiKey, model, systemPrompt, userPrompt, ex
       ],
     }),
   });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) {
+    const errText = await r.text().catch(() => "");
+    throw new Error(`HTTP ${r.status} (${model}) ${errText.slice(0, 80)}`);
+  }
   const data = await r.json();
   const text = data?.choices?.[0]?.message?.content?.trim();
   if (!text) throw new Error("Empty response");
   return text;
+}
+
+async function pickLiveGroqModel(apiKey) {
+  const r = await fetchWithTimeout("https://api.groq.com/openai/v1/models", {
+    headers: { Authorization: `Bearer ${apiKey}` },
+  });
+  if (!r.ok) throw new Error(`models HTTP ${r.status}`);
+  const data = await r.json();
+  const ids = (data?.data || [])
+    .map((m) => String(m.id || ""))
+    .filter(
+      (id) =>
+        id &&
+        !id.includes("whisper") &&
+        !id.includes("tts") &&
+        !id.includes("guard") &&
+        !id.includes("embed") &&
+        !id.includes("playai")
+    );
+  const preferred =
+    ids.find((id) => id.includes("llama-4")) ||
+    ids.find((id) => id.includes("llama-3.3")) ||
+    ids.find((id) => id.includes("llama-3.1")) ||
+    ids.find((id) => id.includes("qwen")) ||
+    ids[0];
+  if (!preferred) throw new Error("No active Groq chat models");
+  return preferred;
 }
 
 async function hashKey(str) {
@@ -209,7 +235,6 @@ export default {
 
     const url = new URL(request.url);
 
-    // Health check (never exposes keys)
     if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/")) {
       return jsonResp(
         {
@@ -218,6 +243,11 @@ export default {
             gemini: splitKeys(env.GEMINI_API_KEY).length > 0,
             groq: splitKeys(env.GROQ_API_KEY).length > 0,
             openrouter: splitKeys(env.OPENROUTER_API_KEY).length > 0,
+          },
+          models: {
+            gemini: env.GEMINI_MODEL || "gemini-3.5-flash-lite",
+            groq: env.GROQ_MODEL || "auto-discover",
+            openrouter: env.OPENROUTER_MODEL || "openrouter/free",
           },
           cacheTtlSeconds: CACHE_TTL_SECONDS,
         },
@@ -278,25 +308,34 @@ export default {
     const attempts = [];
     const errors = [];
 
+    const geminiModels = env.GEMINI_MODEL
+      ? [env.GEMINI_MODEL]
+      : ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"];
     for (const key of splitKeys(env.GEMINI_API_KEY)) {
-      attempts.push({
-        name: "Gemini",
-        run: () => callGemini(key, env.GEMINI_MODEL || "gemini-2.5-flash", systemPrompt, userPrompt),
-      });
+      for (const m of geminiModels) {
+        attempts.push({
+          name: `Gemini (${m})`,
+          run: () => callGemini(key, m, systemPrompt, userPrompt),
+        });
+      }
     }
+
     for (const key of splitKeys(env.GROQ_API_KEY)) {
       attempts.push({
         name: "Groq",
-        run: () =>
-          callOpenAICompat(
+        run: async () => {
+          const model = env.GROQ_MODEL || (await pickLiveGroqModel(key));
+          return callOpenAICompat(
             "https://api.groq.com/openai/v1/chat/completions",
             key,
-            env.GROQ_MODEL || "llama-3.1-8b-instant",
+            model,
             systemPrompt,
             userPrompt
-          ),
+          );
+        },
       });
     }
+
     for (const key of splitKeys(env.OPENROUTER_API_KEY)) {
       attempts.push({
         name: "OpenRouter",
@@ -304,7 +343,7 @@ export default {
           callOpenAICompat(
             "https://openrouter.ai/api/v1/chat/completions",
             key,
-            env.OPENROUTER_MODEL || "meta-llama/llama-3.1-8b-instruct:free",
+            env.OPENROUTER_MODEL || "openrouter/free",
             systemPrompt,
             userPrompt,
             { "HTTP-Referer": env.ALLOWED_ORIGIN || "https://mmohanreddy84-gif.github.io" }

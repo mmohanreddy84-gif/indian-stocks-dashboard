@@ -68,6 +68,7 @@
       <button type="button" data-tab="trends" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Trends &amp; Memory</button>
       <button type="button" data-tab="news" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">News &amp; Deals</button>
       <button type="button" data-tab="watchlist" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Watchlist <span id="watchlistCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 dark:bg-slate-700">0</span></button>
+      <button type="button" data-tab="goals" class="tab-btn px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 dark:bg-slate-900 dark:text-slate-300 dark:border-slate-800 dark:hover:bg-slate-800">Goals</button>
     </nav>
 
     <!-- TAB 1: OVERVIEW -->
@@ -231,6 +232,102 @@
     </section>
 
     <!-- TAB 4: WATCHLIST -->
+    <section id="tab-goals" class="tab-panel hidden fade-in space-y-5">
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg font-bold tracking-tight">Goal-Based Stock Screener</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ranks stocks from your real archived EOD data, multi-day memory, and bulk/block deals. Preferences stay private in this browser.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="goalsSaveNote" class="text-[11px] px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">Private · saved locally</span>
+            <button type="button" id="goalsResetBtn" class="text-xs px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">Reset</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/60 px-3.5 py-2.5 text-xs text-amber-900 dark:text-amber-200 mb-5">
+          <strong>Educational tool only:</strong> Scores use simple transparent rules on archived end-of-day price swings, repeat appearances, volume, and recent deals. This is <strong>not SEBI-registered investment advice</strong>.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Time Horizon</label>
+            <div class="grid grid-cols-3 gap-1.5" id="goalsHorizonGroup">
+              <button type="button" data-goal-horizon="short" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Short</button>
+              <button type="button" data-goal-horizon="medium" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Medium</button>
+              <button type="button" data-goal-horizon="long" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Long</button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" id="goalsHorizonHint">Medium: balances repeat appearances with recent strength.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Risk Comfort</label>
+            <div class="grid grid-cols-3 gap-1.5" id="goalsRiskGroup">
+              <button type="button" data-goal-risk="conservative" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Low</button>
+              <button type="button" data-goal-risk="balanced" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Balanced</button>
+              <button type="button" data-goal-risk="growth" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Growth</button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" id="goalsRiskHint">Balanced: avoids extreme swings while keeping upside movers.</p>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Focus Style</label>
+            <div class="grid grid-cols-3 gap-1.5" id="goalsFocusGroup">
+              <button type="button" data-goal-focus="consistency" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Steady</button>
+              <button type="button" data-goal-focus="momentum" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Momentum</button>
+              <button type="button" data-goal-focus="volume" class="goal-opt px-2 py-2 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 transition-colors">Volume</button>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1" id="goalsFocusHint">Steady: favors stocks with more gain days in memory.</p>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Sectors to Watch <span class="font-normal text-slate-400">(optional context from real index data)</span></span>
+            <span id="goalsSectorSummary" class="text-[11px] text-slate-500 dark:text-slate-400"></span>
+          </div>
+          <div id="goalsSectorChips" class="flex flex-wrap gap-2"></div>
+          <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1.5">Note: NSE's daily Bhavcopy CSV does not include individual stock sector tags, so selected sectors track index momentum here without guessing stock-to-sector labels.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-base font-bold tracking-tight">Top Goal Matches</h3>
+            <p id="goalsMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Loading archived market memory...</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+              <input type="checkbox" id="goalsOnlyPositive" class="rounded border-slate-300 dark:border-slate-600" />
+              Hide negative latest %
+            </label>
+          </div>
+        </div>
+
+        <div id="goalsEmpty" class="hidden py-8 text-center text-sm text-slate-500 dark:text-slate-400">
+          No archived stocks match your current filter. Try unchecking "Hide negative latest %".
+        </div>
+
+        <div class="overflow-x-auto" id="goalsTableWrap">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <th class="py-2.5 pr-3">Stock</th>
+                <th class="py-2.5 px-3">Match Score</th>
+                <th class="py-2.5 px-3 text-right">Last Price</th>
+                <th class="py-2.5 px-3 text-right">Latest %</th>
+                <th class="py-2.5 px-3 text-right">Avg Swing</th>
+                <th class="py-2.5 px-3">Why It Matched</th>
+                <th class="py-2.5 pl-3 text-right">Star</th>
+              </tr>
+            </thead>
+            <tbody id="goalsBody" class="divide-y divide-slate-100 dark:divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section id="tab-watchlist" class="tab-panel hidden fade-in space-y-4">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
@@ -1151,6 +1248,7 @@
     const state = {
       memory: EMBEDDED_MEMORY,
       watchlist: [],
+      goals: { horizon: 'medium', risk: 'balanced', focus: 'consistency', sectors: [], onlyPositive: false },
       news: { lastUpdated: '', status: 'pending', items: [] },
       deals: { lastUpdated: '', status: 'pending', items: [] },
       dealSideFilter: 'ALL',
@@ -1491,6 +1589,10 @@
       if (tab === 'overview') renderCharts();
     }
 
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
     function escapeAttr(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
@@ -1814,6 +1916,392 @@
       document.body.removeChild(ta);
     }
 
+    const GOALS_KEY = 'in_stocks_goals_v1';
+
+    function loadGoals() {
+      const defaults = { horizon: 'medium', risk: 'balanced', focus: 'consistency', sectors: [], onlyPositive: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem(GOALS_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          state.goals = {
+            horizon: ['short', 'medium', 'long'].includes(saved.horizon) ? saved.horizon : defaults.horizon,
+            risk: ['conservative', 'balanced', 'growth'].includes(saved.risk) ? saved.risk : defaults.risk,
+            focus: ['consistency', 'momentum', 'volume'].includes(saved.focus) ? saved.focus : defaults.focus,
+            sectors: Array.isArray(saved.sectors) ? saved.sectors : [],
+            onlyPositive: Boolean(saved.onlyPositive),
+          };
+        } else {
+          state.goals = defaults;
+        }
+      } catch (_) {
+        state.goals = defaults;
+      }
+    }
+
+    function saveGoals() {
+      try { localStorage.setItem(GOALS_KEY, JSON.stringify(state.goals)); } catch (_) {}
+      const note = document.getElementById('goalsSaveNote');
+      if (note) {
+        note.textContent = 'Saved locally';
+        setTimeout(() => { note.textContent = 'Private · saved locally'; }, 1400);
+      }
+    }
+
+    function computeGoalMatches() {
+      const mem = state.memory || EMBEDDED_MEMORY || {};
+      const tracked = Array.isArray(mem.allTrackedStocks) ? mem.allTrackedStocks : [];
+      const latestMap = new Map();
+
+      const addLatest = (arr, kind) => {
+        (arr || []).forEach(x => {
+          const key = (x.name || '').trim().toLowerCase();
+          if (!key) return;
+          latestMap.set(key, { ...x, kind });
+        });
+      };
+      addLatest(state.data.gainers, 'gainer');
+      addLatest(state.data.losers, 'loser');
+
+      const mergedMap = new Map();
+      tracked.forEach(s => {
+        const key = (s.name || '').trim().toLowerCase();
+        if (!key) return;
+        const lat = latestMap.get(key);
+        mergedMap.set(key, {
+          name: s.name || '—',
+          symbol: (s.symbol && s.symbol !== '—') ? s.symbol : (lat && lat.symbol && lat.symbol !== '—' ? lat.symbol : '—'),
+          exchange: s.exchange || (lat && lat.exchange) || 'NSE',
+          price: lat ? Number(lat.price || 0) : Number(s.lastPrice || 0),
+          lastPct: lat ? Number(lat.pctChange || 0) : Number(s.lastPct || 0),
+          avgPct: Number(s.avgPctChange || 0),
+          avgAbsMove: Number(s.avgAbsMove || Math.abs(s.avgPctChange || 0)),
+          volatility: s.volatility || '—',
+          appearances: Number(s.appearances || 1),
+          gainDays: Number(s.gainDays || 0),
+          lossDays: Number(s.lossDays || 0),
+          avgVolume: Number(s.avgVolume || (lat && lat.volumeNum) || 0),
+          streakType: s.streakType || '—',
+          streakDays: Number(s.streakDays || 0),
+        });
+      });
+
+      // Include any latest mover not yet in memory
+      latestMap.forEach((lat, key) => {
+        if (!mergedMap.has(key)) {
+          const pct = Number(lat.pctChange || 0);
+          mergedMap.set(key, {
+            name: lat.name || '—',
+            symbol: lat.symbol || '—',
+            exchange: lat.exchange || 'NSE',
+            price: Number(lat.price || 0),
+            lastPct: pct,
+            avgPct: pct,
+            avgAbsMove: Math.abs(pct),
+            volatility: Math.abs(pct) >= 8 ? 'High' : (Math.abs(pct) >= 4 ? 'Medium' : 'Low'),
+            appearances: 1,
+            gainDays: pct >= 0 ? 1 : 0,
+            lossDays: pct < 0 ? 1 : 0,
+            avgVolume: Number(lat.volumeNum || 0),
+            streakType: pct >= 0 ? 'gain' : 'loss',
+            streakDays: 1,
+          });
+        }
+      });
+
+      const items = Array.from(mergedMap.values());
+      const deals = (state.deals && Array.isArray(state.deals.items)) ? state.deals.items : [];
+      const maxVol = Math.max(1, ...items.map(i => i.avgVolume || 0));
+      const maxApp = Math.max(1, ...items.map(i => i.appearances || 1));
+      const { horizon, risk, focus, onlyPositive } = state.goals;
+
+      const scored = items
+        .filter(it => !onlyPositive || it.lastPct >= 0)
+        .map(it => {
+          let score = 40;
+          const pills = [];
+
+          // 1. Gain ratio / consistency
+          const gainRatio = it.appearances > 0 ? it.gainDays / it.appearances : 0;
+          const consistencyWeight = focus === 'consistency' ? 28 : (horizon === 'long' ? 24 : 16);
+          score += gainRatio * consistencyWeight;
+          if (it.gainDays >= 2) pills.push({ label: `${it.gainDays} gain days`, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+          else if (it.gainDays === 1 && it.lossDays === 0) pills.push({ label: 'Positive day', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+
+          // 2. Appearances / memory persistence
+          const appBoost = (it.appearances / maxApp) * (horizon === 'long' ? 16 : (horizon === 'medium' ? 12 : 6));
+          score += appBoost;
+          if (it.appearances >= 2) pills.push({ label: `Seen ${it.appearances}d`, cls: 'bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300' });
+
+          // 3. Risk / volatility alignment
+          const absSwing = it.avgAbsMove;
+          if (risk === 'conservative') {
+            if (absSwing <= 5) {
+              score += 18;
+              pills.push({ label: 'Steadier move', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+            } else if (absSwing <= 10) {
+              score += 4;
+            } else {
+              score -= 14;
+              pills.push({ label: 'High swing', cls: 'bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300' });
+            }
+          } else if (risk === 'balanced') {
+            if (absSwing >= 2 && absSwing <= 10) {
+              score += 14;
+              pills.push({ label: 'Balanced swing', cls: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' });
+            } else if (absSwing > 15) {
+              score -= 6;
+            } else {
+              score += 6;
+            }
+          } else {
+            // growth
+            if (it.lastPct > 0) {
+              score += Math.min(18, it.lastPct * 1.1);
+              pills.push({ label: 'Strong upside', cls: 'bg-violet-50 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300' });
+            } else if (absSwing >= 8) {
+              score += 4;
+            }
+          }
+
+          // 4. Focus boost: momentum or volume
+          if (focus === 'momentum') {
+            score += Math.max(-12, Math.min(18, it.lastPct * 1.15));
+            if (it.lastPct >= 5) pills.push({ label: `Momentum +${it.lastPct.toFixed(1)}%`, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+          } else if (focus === 'volume') {
+            const volRatio = it.avgVolume > 0 ? Math.log10(it.avgVolume + 1) / Math.log10(maxVol + 1) : 0;
+            score += volRatio * 20;
+            if (it.avgVolume > 0 && volRatio >= 0.72) pills.push({ label: 'High volume', cls: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300' });
+          } else if (it.avgVolume > 0) {
+            const volRatio = Math.log10(it.avgVolume + 1) / Math.log10(maxVol + 1);
+            score += volRatio * 6;
+          }
+
+          // 5. Short-term streak bonus
+          if (horizon === 'short' && it.streakType === 'gain' && it.streakDays >= 2) {
+            score += 8;
+            pills.push({ label: `${it.streakDays}d gain streak`, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+          }
+
+          // 6. Real bulk/block deal bonus (match symbol or normalized name)
+          const symLow = it.symbol && it.symbol !== '—' ? it.symbol.toLowerCase() : '';
+          const nameKey = it.name.toLowerCase().split(/\s+/).slice(0, 2).join(' ');
+          const dealHit = deals.find(d => {
+            const ds = String(d.symbol || '').toLowerCase();
+            const dn = String(d.security || d.name || '').toLowerCase();
+            return (symLow && ds && ds === symLow) || (nameKey.length >= 4 && dn && dn.includes(nameKey));
+          });
+          if (dealHit) {
+            const side = String(dealHit.side || '').toUpperCase();
+            if (side.includes('BUY')) {
+              score += 8;
+              pills.push({ label: 'Bulk/Block Buy', cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300' });
+            } else {
+              score += 2;
+              pills.push({ label: 'Bulk/Block Deal', cls: 'bg-amber-50 text-amber-700 dark:bg-amber-900/30 dark:text-amber-300' });
+            }
+          }
+
+          if (!pills.length) {
+            pills.push({ label: it.lastPct >= 0 ? 'Latest gain' : 'Latest dip', cls: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300' });
+          }
+
+          return {
+            ...it,
+            score: Math.max(0, Math.min(100, Math.round(score))),
+            pills: pills.slice(0, 3),
+          };
+        });
+
+      scored.sort((a, b) => b.score - a.score || b.lastPct - a.lastPct);
+      return scored;
+    }
+
+    function renderGoals() {
+      const body = document.getElementById('goalsBody');
+      if (!body) return;
+
+      const activeCls = 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white';
+      const idleCls = 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-800';
+
+      document.querySelectorAll('[data-goal-horizon]').forEach(btn => {
+        const on = btn.dataset.goalHorizon === state.goals.horizon;
+        btn.className = `goal-opt px-2 py-2 rounded-lg text-xs font-medium border transition-colors ${on ? activeCls : idleCls}`;
+      });
+      document.querySelectorAll('[data-goal-risk]').forEach(btn => {
+        const on = btn.dataset.goalRisk === state.goals.risk;
+        btn.className = `goal-opt px-2 py-2 rounded-lg text-xs font-medium border transition-colors ${on ? activeCls : idleCls}`;
+      });
+      document.querySelectorAll('[data-goal-focus]').forEach(btn => {
+        const on = btn.dataset.goalFocus === state.goals.focus;
+        btn.className = `goal-opt px-2 py-2 rounded-lg text-xs font-medium border transition-colors ${on ? activeCls : idleCls}`;
+      });
+
+      const hHints = {
+        short: 'Short: boosts recent movers and active multi-day gain streaks.',
+        medium: 'Medium: balances repeat appearances with recent strength.',
+        long: 'Long: prioritizes repeat appearances and consistent gain days.'
+      };
+      const rHints = {
+        conservative: 'Low: favors smaller daily swings and penalizes big jumps.',
+        balanced: 'Balanced: avoids extreme swings while keeping upside movers.',
+        growth: 'Growth: rewards strong upside percentage moves.'
+      };
+      const fHints = {
+        consistency: 'Steady: favors stocks with more gain days in memory.',
+        momentum: 'Momentum: highlights strongest latest session % change.',
+        volume: 'Volume: boosts stocks with higher archived trading volume.'
+      };
+      const hEl = document.getElementById('goalsHorizonHint');
+      const rEl = document.getElementById('goalsRiskHint');
+      const fEl = document.getElementById('goalsFocusHint');
+      if (hEl) hEl.textContent = hHints[state.goals.horizon] || '';
+      if (rEl) rEl.textContent = rHints[state.goals.risk] || '';
+      if (fEl) fEl.textContent = fHints[state.goals.focus] || '';
+
+      const onlyPos = document.getElementById('goalsOnlyPositive');
+      if (onlyPos) onlyPos.checked = Boolean(state.goals.onlyPositive);
+
+      // Sector chips from real state.data.sectors
+      const sectorWrap = document.getElementById('goalsSectorChips');
+      const sectorSum = document.getElementById('goalsSectorSummary');
+      const realSectors = Array.isArray(state.data.sectors) ? state.data.sectors : [];
+      if (sectorWrap) {
+        if (!realSectors.length) {
+          sectorWrap.innerHTML = '<span class="text-xs text-slate-400">No sector index data loaded yet.</span>';
+        } else {
+          sectorWrap.innerHTML = realSectors.map(sec => {
+            const selected = state.goals.sectors.includes(sec.name);
+            const sign = sec.pctChange >= 0 ? '+' : '';
+            const pctCls = sec.pctChange >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+            const cls = selected
+              ? 'bg-slate-900 text-white border-slate-900 dark:bg-white dark:text-slate-900 dark:border-white'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-950 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-800';
+            return `<button type="button" data-goal-sector="${escapeHtml(sec.name)}" class="px-2.5 py-1 rounded-full text-xs border transition-colors ${cls}">${escapeHtml(sec.name)} <span class="${selected ? 'opacity-80' : pctCls} ml-1">${sign}${Number(sec.pctChange).toFixed(2)}%</span></button>`;
+          }).join('');
+        }
+      }
+      if (sectorSum) {
+        const picked = realSectors.filter(s => state.goals.sectors.includes(s.name));
+        if (picked.length) {
+          const avg = picked.reduce((a, b) => a + Number(b.pctChange || 0), 0) / picked.length;
+          sectorSum.textContent = `Selected avg (${state.data.asOfDate || 'latest'}): ${avg >= 0 ? '+' : ''}${avg.toFixed(2)}%`;
+        } else {
+          sectorSum.textContent = '';
+        }
+      }
+
+      const matches = computeGoalMatches();
+      const mem = state.memory || {};
+      const meta = document.getElementById('goalsMeta');
+      if (meta) {
+        const days = typeof mem.daysTracked === 'number' ? mem.daysTracked : 1;
+        meta.textContent = `Scored ${matches.length} archived stock(s) across ${days} tracked day(s) as of ${state.data.asOfDate || 'latest'}.`;
+      }
+
+      const empty = document.getElementById('goalsEmpty');
+      const wrap = document.getElementById('goalsTableWrap');
+      if (!matches.length) {
+        if (empty) empty.classList.remove('hidden');
+        if (wrap) wrap.classList.add('hidden');
+        body.innerHTML = '';
+        return;
+      }
+      if (empty) empty.classList.add('hidden');
+      if (wrap) wrap.classList.remove('hidden');
+
+      body.innerHTML = matches.slice(0, 15).map(m => {
+        const pctCls = m.lastPct >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400';
+        const sign = m.lastPct >= 0 ? '+' : '';
+        const scoreCls = m.score >= 70 ? 'bg-emerald-500' : (m.score >= 50 ? 'bg-sky-500' : 'bg-slate-400');
+        const star = isWatchlisted(m.name);
+        const pillsHtml = m.pills.map(p => `<span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-medium whitespace-nowrap ${p.cls}">${escapeHtml(p.label)}</span>`).join(' ');
+        const subLine = m.symbol && m.symbol !== '—' ? `${escapeHtml(m.symbol)} · ${escapeHtml(m.exchange)}` : escapeHtml(m.exchange);
+        return `<tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
+          <td class="py-3 pr-3">
+            <div class="font-semibold text-slate-900 dark:text-white">${escapeHtml(m.name)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">${subLine} · ${m.appearances}d seen</div>
+          </td>
+          <td class="py-3 px-3 min-w-[110px]">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-xs w-7">${m.score}</span>
+              <div class="flex-1 h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full ${scoreCls}" style="width:${m.score}%"></div>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-right tabular-nums">${m.price > 0 ? '₹' + m.price.toLocaleString('en-IN', { maximumFractionDigits: 2 }) : '—'}</td>
+          <td class="py-3 px-3 text-right tabular-nums font-semibold ${pctCls}">${sign}${m.lastPct.toFixed(2)}%</td>
+          <td class="py-3 px-3 text-right tabular-nums text-xs text-slate-600 dark:text-slate-300">${m.avgAbsMove.toFixed(1)}%</td>
+          <td class="py-3 px-3"><div class="flex flex-wrap gap-1">${pillsHtml}</div></td>
+          <td class="py-3 pl-3 text-right">
+            <button type="button" data-goal-star="${escapeHtml(m.name)}" title="${star ? 'Remove from Watchlist' : 'Add to Watchlist'}" class="px-2 py-1 rounded-lg text-sm border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">${star ? '★' : '☆'}</button>
+          </td>
+        </tr>`;
+      }).join('');
+    }
+
+    function bindGoalsEvents() {
+      document.addEventListener('click', e => {
+        const hBtn = e.target.closest('[data-goal-horizon]');
+        if (hBtn) {
+          state.goals.horizon = hBtn.dataset.goalHorizon;
+          saveGoals();
+          renderGoals();
+          return;
+        }
+        const rBtn = e.target.closest('[data-goal-risk]');
+        if (rBtn) {
+          state.goals.risk = rBtn.dataset.goalRisk;
+          saveGoals();
+          renderGoals();
+          return;
+        }
+        const fBtn = e.target.closest('[data-goal-focus]');
+        if (fBtn) {
+          state.goals.focus = fBtn.dataset.goalFocus;
+          saveGoals();
+          renderGoals();
+          return;
+        }
+        const sBtn = e.target.closest('[data-goal-sector]');
+        if (sBtn) {
+          const name = sBtn.dataset.goalSector;
+          if (state.goals.sectors.includes(name)) {
+            state.goals.sectors = state.goals.sectors.filter(x => x !== name);
+          } else {
+            state.goals.sectors = [...state.goals.sectors, name];
+          }
+          saveGoals();
+          renderGoals();
+          return;
+        }
+        const starBtn = e.target.closest('[data-goal-star]');
+        if (starBtn) {
+          toggleWatchlist(starBtn.dataset.goalStar);
+          renderGoals();
+          return;
+        }
+      });
+
+      const onlyPos = document.getElementById('goalsOnlyPositive');
+      if (onlyPos) {
+        onlyPos.addEventListener('change', e => {
+          state.goals.onlyPositive = Boolean(e.target.checked);
+          saveGoals();
+          renderGoals();
+        });
+      }
+
+      const resetBtn = document.getElementById('goalsResetBtn');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state.goals = { horizon: 'medium', risk: 'balanced', focus: 'consistency', sectors: [], onlyPositive: false };
+          saveGoals();
+          renderGoals();
+        });
+      }
+    }
+
     function renderAll() {
       renderHeader();
       renderIndices();
@@ -1822,6 +2310,7 @@
       renderMovers();
       renderMemory();
       renderWatchlist();
+      renderGoals();
     }
 
     function populateDatePicker(dates) {
@@ -1888,6 +2377,7 @@
             state.memory = mem;
             renderMemory();
             renderWatchlist();
+            renderGoals();
           }
         }
       } catch (_) {}
@@ -1910,6 +2400,7 @@
           if (dj && Array.isArray(dj.items)) {
             state.deals = dj;
             renderDeals();
+            renderGoals();
           }
         }
       } catch (_) {}
@@ -1935,6 +2426,8 @@
       renderCharts();
       renderMovers();
       loadWatchlist();
+      loadGoals();
+      bindGoalsEvents();
       saveWatchlist();
       renderMemory();
       renderWatchlist();
@@ -1982,6 +2475,7 @@
           <button type="button" data-q="Summarize the market" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">Summary</button>
           <button type="button" data-q="Who is the top gainer" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300 hover:opacity-80">Top gainer</button>
           <button type="button" data-q="Who is the top loser" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-rose-50 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300 hover:opacity-80">Top loser</button>
+          <button type="button" data-q="Explain my goal matches" class="voice-chip px-2 py-1 rounded-full text-[11px] bg-indigo-50 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-300 hover:opacity-80">Goal matches</button>
         </div>
 
         <form id="voiceForm" class="flex items-center gap-1.5">
@@ -2152,6 +2646,21 @@
       async function answerQuestion(rawQ) {
         const q = (rawQ || '').trim().toLowerCase();
         if (!q) return;
+
+        // Handle personal Goals Screener locally (keeps private browser preferences local & instant)
+        if (q.includes('goal') || q.includes('screener') || q.includes('match')) {
+          const matches = computeGoalMatches();
+          if (!matches.length) {
+            speak('No archived stocks match your current Goals filters yet. Try resetting your filters in the Goals tab.', true);
+            return;
+          }
+          const top = matches.slice(0, 3).map(m => `${m.name} with score ${m.score} (${m.lastPct >= 0 ? 'plus' : 'minus'} ${Math.abs(m.lastPct).toFixed(2)} percent)`).join(', ');
+          const secPicked = (state.goals.sectors || []).join(', ');
+          const secNote = secPicked ? ` Watching sectors: ${secPicked}.` : '';
+          if (modeSubtitle) modeSubtitle.textContent = 'Private Goals Screener · computed locally in browser';
+          speak(`Based on your ${state.goals.horizon}-term, ${state.goals.risk}-risk, ${state.goals.focus}-focused settings, the top archived matches are: ${top}.${secNote} This is educational screening only, not investment advice.`, true);
+          return;
+        }
 
         // Try connected free AI Worker first (Gemini -> Groq -> OpenRouter), fall back silently
         if (getWorkerUrl() && !q.includes('dark') && !q.includes('light')) {
